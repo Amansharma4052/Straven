@@ -1,0 +1,1428 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STRAVEN | India’s Tech Student Community</title>
+  <meta name="description" content="STRAVEN — Built by students. For students. Hackathons, challenges, interview prep and real skills, with students from every college." />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="STRAVEN | India’s Tech Student Community" />
+  <meta property="og:description" content="Built by students. For students. Hackathons, challenges, interview prep and real skills, with students from every college." />
+  <meta property="og:site_name" content="STRAVEN" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="STRAVEN | India’s Tech Student Community" />
+  <meta name="twitter:description" content="Built by students. For students. Hackathons, challenges, interview prep and real skills, with students from every college." />
+  <meta name="theme-color" content="#FFFFFF" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/logo.png" />
+
+  <style>
+    /* Plus Jakarta Sans variable font, self-hosted (latin subset, weights 200–800) */
+    @font-face {
+      font-family: "Plus Jakarta Sans";
+      src: url("fonts/PlusJakartaSans-var.woff2") format("woff2-variations");
+      font-weight: 200 800;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #FFFFFF;
+      --soft: #F6F7F5;
+      --card: #FFFFFF;
+      --ink: #0E0E0E;
+      --muted: #5C605A;
+      --accent: #B6F36A;
+      --line: #E4E7E1;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 17px;
+      font-weight: 400;
+      line-height: 1.6;
+      background: var(--bg);
+      color: var(--muted);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    h1, h2, h3 { font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif; color: var(--ink); }
+    h1 { font-size: clamp(40px, 8vw, 64px); font-weight: 800; line-height: 1.08; letter-spacing: -0.035em; }
+    h2 { font-size: clamp(30px, 5.5vw, 40px); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 18px; }
+    h3 { font-size: 1.15rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; }
+    h1 .accent { color: #3E7B14; }
+
+    section { padding: 56px 0; }
+    @media (min-width: 720px) { section { padding: 96px 0; } }
+    .soft { background: var(--soft); }
+
+    .section-intro { font-size: 1.08rem; max-width: 640px; }
+
+    /* ── Buttons ── */
+    .btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 48px;
+      padding: 11px 24px;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: 15px; font-weight: 600; text-decoration: none;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+    }
+    .btn::after {
+      content: "";
+      position: absolute; top: 0; bottom: 0; left: 0;
+      width: 55%;
+      background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: translateX(-180%) skewX(-20deg);
+      transition: transform 0.5s ease;
+      pointer-events: none;
+    }
+    .btn:hover::after { transform: translateX(260%) skewX(-20deg); }
+    .btn-primary { background: #0E0E0E; color: #FFFFFF; }
+    .btn-primary:hover { background: var(--accent); color: var(--ink); transform: translateY(-1px); }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-outline { background: var(--card); color: var(--ink); border-color: var(--line); }
+    .btn-outline:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .btn-outline:active { transform: scale(0.98); }
+    .btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid rgba(14, 14, 14, 0.35); outline-offset: 2px;
+    }
+    .text-link {
+      background: none; border: none; padding: 0;
+      font-family: inherit; font-size: 15px; font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    .text-link:hover { transform: translateX(3px); }
+
+    /* ── Sticky header + mobile menu ── */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding-top: 14px; padding-bottom: 14px;
+    }
+    .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+    .logo img { width: 42px; height: 42px; border-radius: 12px; display: block; }
+    .logo span { font-size: 1.15rem; font-weight: 700; letter-spacing: 0.04em; }
+    .main-nav { display: none; }
+    .main-nav a { color: var(--muted); text-decoration: none; font-weight: 500; font-size: 15px; margin-left: 26px; }
+    .main-nav a:hover { color: var(--ink); }
+    .main-nav a[aria-current="page"] { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 5px; text-decoration-thickness: 2px; }
+    @media (min-width: 900px) { .main-nav { display: block; } }
+    .header-actions { display: flex; align-items: center; gap: 12px; }
+    .btn-join { min-height: 44px; padding: 9px 20px; }
+    .menu-toggle {
+      display: inline-flex; flex-direction: column; justify-content: center; gap: 6px;
+      width: 44px; height: 44px;
+      align-items: center;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      cursor: pointer;
+    }
+    .menu-toggle span { display: block; width: 20px; height: 2px; background: var(--ink); transition: transform 0.3s ease; }
+    .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(4px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) { transform: translateY(-4px) rotate(-45deg); }
+    @media (min-width: 900px) { .menu-toggle { display: none; } }
+    .mobile-menu { border-top: 1px solid var(--line); background: var(--bg); }
+    .mobile-menu[hidden] { display: none; }
+    .mobile-menu nav { display: flex; flex-direction: column; padding: 12px 20px 20px; }
+    .mobile-menu a {
+      color: var(--ink); text-decoration: none;
+      font-size: 1.1rem; font-weight: 600;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .mobile-menu a:last-of-type { border-bottom: none; }
+    .mobile-menu a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 6px; text-decoration-thickness: 3px; }
+    .mobile-menu .btn { margin-top: 16px; }
+
+    /* ── Hero ── */
+    .hero { padding-top: 64px; text-align: center; }
+    @media (min-width: 720px) { .hero { padding-top: 96px; } }
+    .word { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+    .word > span { display: inline-block; animation: wordUp 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+    .word:nth-child(1) > span { animation-delay: 0.05s; }
+    .word:nth-child(2) > span { animation-delay: 0.15s; }
+    .word:nth-child(3) > span { animation-delay: 0.25s; }
+    .word:nth-child(5) > span { animation-delay: 0.35s; }
+    .word:nth-child(6) > span { animation-delay: 0.45s; }
+    @keyframes wordUp {
+      from { transform: translateY(110%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .hero-motive {
+      font-size: clamp(1.25rem, 4vw, 1.6rem); font-weight: 600; letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-top: 26px;
+      animation: wordUp 0.6s ease-out 0.55s backwards;
+    }
+    #rotator {
+      color: var(--ink);
+      display: inline-block;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    #rotator.swap { opacity: 0; transform: translateY(8px); }
+    .hero-small { font-size: 1.08rem; max-width: 600px; margin: 16px auto 0; animation: wordUp 0.6s ease-out 0.65s backwards; }
+    .hero .btn { margin-top: 34px; animation: wordUp 0.6s ease-out 0.75s backwards; }
+
+    /* ── Ticker ── */
+    .ticker-wrap { overflow: hidden; padding: 10px 0; }
+    .ticker {
+      overflow: hidden;
+      background: var(--accent);
+      color: var(--ink);
+      padding: 14px 0;
+      transform: rotate(-1.2deg) scale(1.03);
+    }
+    .marquee-track {
+      display: flex; width: max-content; white-space: nowrap;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: 15px; font-weight: 600; letter-spacing: 0.08em;
+      color: var(--ink);
+      animation: marquee 24s linear infinite;
+    }
+    .marquee-track span { padding: 0 14px; }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ── Curved 3D photo gallery ── */
+    .gallery-section { padding-top: 48px; padding-bottom: 16px; }
+    .gallery3d {
+      width: 100%;
+      overflow: hidden;
+      cursor: grab;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .gallery3d.dragging { cursor: grabbing; }
+    .g-stage {
+      --gw: 215px;
+      --gh: 158px;
+      position: relative;
+      width: 100%;
+      height: calc(var(--gh) * 1.95);
+      perspective: 900px;
+      perspective-origin: 50% 50%;
+      transform-style: preserve-3d;
+    }
+    @media (max-width: 719px) {
+      .g-stage { --gw: 148px; --gh: 110px; }
+      /* Cap the gallery at 12 cards on mobile (JS also skips animating the rest) */
+      .g-card:nth-child(n+13) { display: none; }
+    }
+    .g-card {
+      position: absolute;
+      left: 50%; top: 50%;
+      width: var(--gw); height: var(--gh);
+      margin-left: calc(var(--gw) / -2);
+      margin-top: calc(var(--gh) / -2);
+      border-radius: 12px;
+      /* Transparent border/background/outline: light edges show through
+         sub-pixel seams between moving cards as a thin white line. */
+      border: 1px solid transparent;
+      outline: 1px solid transparent;
+      overflow: hidden;
+      background: transparent;
+      will-change: transform;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .g-card picture { position: absolute; inset: 0; display: block; }
+    .g-card img {
+      /* 1px overscan bleed + same radius as the card hides AA seams */
+      position: absolute;
+      top: -1px; left: -1px;
+      width: calc(100% + 2px); height: calc(100% + 2px);
+      border-radius: 12px;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+      -webkit-user-drag: none;
+    }
+    .g-placeholder {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+      color: var(--muted);
+      background: var(--soft);
+      border-radius: 12px;
+      font-size: 0.8rem; font-weight: 500; letter-spacing: 0.04em;
+    }
+    .g-placeholder svg { width: 30px; height: 30px; color: var(--ink); opacity: 0.55; }
+    .gallery-caption {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 0.9rem; font-weight: 500;
+      color: var(--muted);
+    }
+
+    /* ── Cards & blocks ── */
+    .grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 10px; }
+    @media (min-width: 720px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    .grid-steps { grid-template-columns: 1fr; }
+    @media (min-width: 720px) { .grid-steps { grid-template-columns: repeat(3, 1fr); } }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 28px 24px;
+    }
+    .card .num {
+      font-size: 1.9rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1;
+      color: var(--ink);
+      display: block; margin-bottom: 16px;
+    }
+    .card h3 { margin-bottom: 8px; }
+    .card .icon {
+      width: 48px; height: 48px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      border: 1px solid var(--line);
+      background: var(--soft);
+      color: var(--ink);
+    }
+    .card .icon svg { width: 24px; height: 24px; }
+
+    .card.reveal, .teaser-card.reveal, .featured-event.reveal {
+      transition: opacity 0.55s ease, transform 0.55s ease, border-color 0.3s ease;
+    }
+    .card.reveal.settled:hover, .teaser-card.reveal.settled:hover, .featured-event.reveal.settled:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .soon-tag {
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em;
+      color: var(--ink);
+      background: var(--accent);
+      border-radius: 999px;
+      padding: 4px 12px;
+    }
+    .soon-tag.dark {
+      color: var(--accent);
+      background: transparent;
+      border: 1px dashed rgba(182, 243, 106, 0.55);
+    }
+
+    /* ── Events: featured (black) + teaser cards ── */
+    .featured-event {
+      background: #0E0E0E;
+      color: #FFFFFF;
+      border: 1px solid #0E0E0E;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-top: 32px;
+    }
+    .tricolor { display: flex; height: 5px; }
+    .tricolor span { flex: 1; }
+    .tricolor .saffron { background: #FF9933; }
+    .tricolor .white { background: #FFFFFF; }
+    .tricolor .green { background: #138808; }
+    .featured-inner { padding: 36px 28px 40px; }
+    @media (min-width: 720px) { .featured-inner { padding: 48px 44px 52px; } }
+    .featured-event h3 {
+      color: #FFFFFF;
+      font-size: clamp(1.7rem, 4.5vw, 2.6rem);
+      font-weight: 700; letter-spacing: -0.02em; line-height: 1.1;
+    }
+    .featured-date { color: #C9C9C4; font-weight: 600; margin-top: 10px; }
+    .featured-tagline { color: #E8E8E4; font-size: 1.15rem; margin-top: 12px; }
+    .countdown { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .count-box {
+      min-width: 84px;
+      padding: 14px 10px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .count-box .count-num {
+      display: block;
+      font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1;
+      color: #FFFFFF;
+    }
+    .count-box .count-label {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+      color: #A3A3A3;
+    }
+    .featured-event .btn { margin-top: 28px; }
+    .btn-disabled {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.18);
+      color: #A3A3A3;
+      cursor: not-allowed;
+    }
+    .btn-disabled::after { display: none; }
+    .btn-disabled:hover { transform: none; }
+    .btn-disabled-light {
+      background: var(--soft);
+      border-color: var(--line);
+      color: var(--muted);
+      cursor: not-allowed;
+    }
+    .btn-disabled-light::after { display: none; }
+    .btn-disabled-light:hover { transform: none; }
+    .teaser-grid {
+      display: grid; grid-template-columns: 1fr; gap: 16px;
+      margin-top: 16px;
+    }
+    @media (min-width: 720px) { .teaser-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 960px) { .teaser-grid { grid-template-columns: repeat(3, 1fr); } }
+    .teaser-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 26px 24px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .teaser-card h3 { font-size: 1.25rem; }
+    .teaser-card p { color: var(--muted); }
+    .teaser-card .btn { margin-top: auto; align-self: flex-start; }
+    .coming-tag {
+      position: relative;
+      overflow: hidden;
+      align-self: flex-start;
+      display: inline-flex;
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em;
+      color: var(--ink);
+      background: var(--accent);
+      border-radius: 999px;
+      padding: 4px 12px;
+    }
+    .coming-tag::after {
+      content: "";
+      position: absolute; inset: 0;
+      background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      transform: translateX(-130%);
+      animation: tagShine 3.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes tagShine {
+      0% { transform: translateX(-130%); }
+      55%, 100% { transform: translateX(130%); }
+    }
+
+    /* ── Meet the founder ── */
+    .founder-section { border-top: 1px solid var(--line); }
+    .founder-grid {
+      max-width: 680px;
+      margin: 0;
+    }
+    .founder-name {
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
+      font-weight: 700; letter-spacing: -0.02em;
+      color: var(--ink);
+      margin: 4px 0 6px;
+    }
+    .founder-role { font-size: 1.05rem; font-weight: 600; color: var(--ink); }
+    .founder-bio { margin-top: 16px; max-width: 520px; }
+    .linkedin-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      margin-top: 26px;
+      padding: 10px 18px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--card);
+      color: var(--ink);
+      font-size: 15px; font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+    .linkedin-btn svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
+    .linkedin-btn:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+    /* ── FAQ accordion ── */
+    .faq-list { border-top: 1px solid var(--line); margin-top: 8px; }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-q {
+      width: 100%;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 22px 4px;
+      background: none; border: none;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: 1.1rem; font-weight: 600; letter-spacing: -0.01em;
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+    }
+    .faq-q .faq-sign {
+      flex: none;
+      font-size: 1.4rem; line-height: 1; color: var(--ink);
+      transition: transform 0.3s ease;
+    }
+    .faq-item.open .faq-sign { transform: rotate(45deg); }
+    .faq-a { overflow: hidden; max-height: 0; transition: max-height 0.35s ease; }
+    .faq-a p { padding: 0 4px 24px; max-width: 640px; }
+
+    /* ── Closing CTA (black) ── */
+    .closing { background: #0E0E0E; color: #B5B5B0; }
+    .closing h2 { color: #FFFFFF; }
+    .closing h2 .accent { color: var(--accent); }
+    .closing .section-intro { color: #B5B5B0; }
+    .closing .btn-primary { border-color: #FFFFFF; }
+
+    /* ── Footer (black): links, huge wordmark, bottom line ── */
+    footer { background: #0E0E0E; color: #B5B5B0; padding: 56px 0 36px; overflow: hidden; }
+    .footer-brand {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px;
+      margin-bottom: 44px;
+    }
+    footer .logo { color: #FFFFFF; }
+    .footer-brandline { font-size: 0.98rem; }
+    .footer-cols { display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px 24px; }
+    @media (min-width: 720px) { .footer-cols { grid-template-columns: repeat(4, 1fr); } }
+    footer h3 { font-size: 0.95rem; font-weight: 600; color: #FFFFFF; margin-bottom: 16px; }
+    footer ul { list-style: none; }
+    footer li { margin-bottom: 11px; }
+    footer a {
+      color: #C9C9C4; text-decoration: none; font-weight: 500; font-size: 15px;
+      transition: color 0.3s ease;
+    }
+    footer a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    .footer-link-btn {
+      background: none; border: none; padding: 0;
+      font-family: inherit; font-size: 15px; font-weight: 500;
+      color: #C9C9C4;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+    .footer-link-btn:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    .footer-wordmark-wrap { overflow: hidden; margin-top: 56px; }
+    .footer-wordmark {
+      display: block;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: clamp(4rem, 17vw, 15rem);
+      font-weight: 800;
+      line-height: 0.92;
+      letter-spacing: -0.01em;
+      text-align: center;
+      color: #FFFFFF;
+      user-select: none;
+      transform: translateY(45%);
+      opacity: 0;
+      transition: transform 0.7s ease, opacity 0.7s ease;
+    }
+    .reveal.visible .footer-wordmark { transform: none; opacity: 1; }
+    .footer-bottom {
+      margin-top: 28px; padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.95rem;
+      display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: center;
+    }
+
+    /* ── Scroll reveal ── */
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .reveal.visible { opacity: 1; transform: none; transition-delay: var(--d, 0s); }
+    .reveal.settled { transition-delay: 0s; }
+
+    /* ── Join modal ── */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(14, 14, 14, 0.45);
+      display: flex; align-items: center; justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop[hidden] { display: none; }
+    .modal-card {
+      position: relative;
+      width: 100%; max-width: 480px;
+      max-height: calc(100vh - 36px);
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 32px 26px 28px;
+      box-shadow: 0 12px 32px rgba(14, 14, 14, 0.12);
+      animation: modalIn 0.35s ease;
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: none; }
+    }
+    .modal-card h2 { font-size: 1.7rem; margin-bottom: 8px; }
+    .modal-sub { margin-bottom: 24px; }
+    .modal-close {
+      position: absolute; top: 14px; right: 14px;
+      width: 42px; height: 42px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--soft);
+      color: var(--ink);
+      font-size: 1.25rem; line-height: 1;
+      cursor: pointer;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+    .modal-close:hover { border-color: var(--accent); transform: scale(1.05); }
+
+    .field { margin-bottom: 18px; }
+    .field label { display: block; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+    .field input, .field select {
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: inherit; font-size: 1rem; font-weight: 400;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .field input:focus, .field select:focus {
+      border-color: var(--accent);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(182, 243, 106, 0.35);
+    }
+    .field select option, .field select optgroup { color: #111; }
+    .field [aria-invalid="true"] { border-color: #B42318; }
+    .field-error { color: #B42318; font-weight: 500; font-size: 0.92rem; margin-top: 8px; }
+    .modal-card .btn { width: 100%; margin-top: 6px; }
+
+    .success-view { text-align: center; padding: 12px 0 4px; }
+    .success-view .check {
+      width: 64px; height: 64px; margin: 0 auto 20px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: #EAF7D8;
+      border: 1px solid var(--accent);
+      font-size: 1.8rem; color: var(--ink);
+      animation: pop 0.4s ease;
+    }
+    @keyframes pop {
+      0% { transform: scale(0.7); }
+      60% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+    .success-view p { margin-bottom: 20px; }
+    .success-link { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+    #confetti-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; border-radius: 12px; }
+
+    /* ── Reduced motion: everything visible, no movement ── */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: smooth; scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .marquee-track { animation: none; }
+      .reveal { opacity: 1; transform: none; }
+      .footer-wordmark { transform: none; opacity: 1; }
+      .word > span { animation-delay: 0s !important; }
+      .btn:hover, .state-chip:hover,
+      .card.reveal.settled:hover, .teaser-card.reveal.settled:hover, .featured-event.reveal.settled:hover { transform: none; }
+    }
+  </style>
+  <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
+</head>
+<body id="top">
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="#top" aria-label="STRAVEN — home">
+        <img src="assets/logo.png" alt="STRAVEN dino logo" width="42" height="42" />
+        <span>STRAVEN</span>
+      </a>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="about.html">About Straven</a>
+        <a href="events.html">Events</a>
+        <a href="resources.html">Resources</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-primary btn-join js-join-open" type="button">Join</button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <nav aria-label="Mobile">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="about.html">About Straven</a>
+        <a href="events.html">Events</a>
+        <a href="resources.html">Resources</a>
+        <a href="#faq">FAQ</a>
+        <button class="btn btn-primary js-join-open" type="button">Join the Community</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap">
+        <h1>
+          <span class="word"><span>India’s</span></span>
+          <span class="word"><span>tech</span></span>
+          <span class="word"><span>students.</span></span><br />
+          <span class="word"><span class="accent">One</span></span>
+          <span class="word"><span class="accent">community.</span></span>
+        </h1>
+        <p class="hero-motive">For <span id="rotator">coders</span></p>
+        <p class="hero-small">Hackathons, challenges, interview prep and real skills, with students from every college.</p>
+        <button class="btn btn-primary js-join-open" type="button">Join the Community</button>
+      </div>
+    </section>
+
+    <!-- TICKER -->
+    <div class="ticker-wrap" aria-hidden="true">
+      <div class="ticker">
+        <div class="marquee-track">
+          <span>HACKATHONS</span><span>·</span><span>PROJECTS</span><span>·</span><span>TEAMS</span><span>·</span><span>OPPORTUNITIES</span><span>·</span><span>CONNECT</span><span>·</span><span>BUILD</span><span>·</span><span>GROW</span><span>·</span>
+          <span>HACKATHONS</span><span>·</span><span>PROJECTS</span><span>·</span><span>TEAMS</span><span>·</span><span>OPPORTUNITIES</span><span>·</span><span>CONNECT</span><span>·</span><span>BUILD</span><span>·</span><span>GROW</span><span>·</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CURVED 3D PHOTO GALLERY: photos in images/g01.webp (+ g01.jpg fallback) … g20 -->
+    <section class="gallery-section">
+      <div class="gallery3d" id="gallery3d" aria-label="Photos of students coding, teaming up and presenting at hackathons. Drag to explore.">
+        <div class="g-stage" id="gallery-stage">
+          <div class="g-card"><div class="g-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 3 3 4-4 4 4"/></svg><span>g01.jpg</span></div><picture><source srcset="images/g01.webp" type="image/webp"><img src="images/g01.jpg" alt="College students coding together on a laptop" loading="lazy" decoding="async" draggable="false" onerror="this.remove()"></picture></div>
+          <div class="g-card"><div class="g-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 3 3 4-4 4 4"/></svg><span>g02.jpg</span></div><picture><source srcset="images/g02.webp" type="image/webp"><img src="images/g02.jpg" alt="College students building a project as a team" loading="lazy" decoding="async" draggable="false" onerror="this.remove()"></picture></div>
+          <div class="g-card"><div class="g-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 3 3 4-4 4 4"/></svg><span>g03.jpg</span></div><picture><source srcset="images/g03.webp" type="image/webp"><img src="images/g03.jpg" alt="Hackathon participants working together" loading="lazy" decoding="async" draggable="false" onerror="this.remove()"></picture></div>
+          <div class="g-card"><div class="g-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 3 3 4-4 4 4"/></svg><span>g04.jpg</span></div><picture><source srcset="images/g04.webp" type="image/webp"><img src="images/g04.jpg" alt="Student presenting their project" loading="lazy" decoding="async" draggable="false" onerror="this.remove()"></picture></div>
+          <div class="g-card"><div class="g-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 3 3 4-4 4 4"/></svg><span>g05.jpg</span></div><picture><source srcset="images/g05.webp" type="image/webp"><img src="images/g05.jpg" alt="Students collaborating around a table" loading="lazy" decoding="async" draggable="false" onerror="this.remove()"></picture></div>
+          <div class="g-card"><div class="g-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 3 3 4-4 4 4"/></svg><span>g06.jpg</span></div><picture><source srcset="images/g06.webp" type="image/webp"><img src="images/g06.jpg" alt="Indian college students at a coding workshop" loading="lazy" decoding="async" draggable="false" onerror="this.remove()"></picture></div>
+          <div class="g-card"><div class="g-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 3 3 4-4 4 4"/></svg><span>g07.jpg</span></div><picture><source srcset="images/g07.webp" type="image/webp"><img src="images/g07.jpg" alt="Team planning on a whiteboard" loading="lazy" decoding="async" draggable="false" onerror="this.remove()"></picture></div>
+          <div class="g-card"><div class="g-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 3 3 4-4 4 4"/></svg><span>g08.jpg</span></div><picture><source srcset="images/g08.webp" type="image/webp"><img src="images/g08.jpg" alt="Students testing their prototype" loading="lazy" decoding="async" draggable="false" onerror="this.remove()"></picture></div>
+          <div class="g-card"><div class="g-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 3 3 4-4 4 4"/></svg><span>g09.jpg</span></div><picture><source srcset="images/g09.webp" type="image/webp"><img src="images/g09.jpg" alt="Group discussion during a hackathon" loading="lazy" decoding="async" draggable="false" onerror="this.remove()"></picture></div>
+          <div class="g-card"><div class="g-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 3 3 4-4 4 4"/></svg><span>g10.jpg</span></div><picture><source srcset="images/g10.webp" type="image/webp"><img src="images/g10.jpg" alt="Student demonstrating an app they built" loading="lazy" decoding="async" draggable="false" onerror="this.remove()"></picture></div>
+          <div class="g-card"><div class="g-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 3 3 4-4 4 4"/></svg><span>g11.jpg</span></div><picture><source srcset="images/g11.webp" type="image/webp"><img src="images/g11.jpg" alt="Teammates reviewing code together" loading="lazy" decoding="async" draggable="false" onerror="this.remove()"></picture></div>
+          <div class="g-card"><div class="g-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 3 3 4-4 4 4"/></svg><span>g12.jpg</span></div><picture><source srcset="images/g12.webp" type="image/webp"><img src="images/g12.jpg" alt="College event audience and speakers" loading="lazy" decoding="async" draggable="false" onerror="this.remove()"></picture></div>
+          <div class="g-card"><div class="g-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 3 3 4-4 4 4"/></svg><span>g13.jpg</span></div><picture><source srcset="images/g13.webp" type="image/webp"><img src="images/g13.jpg" alt="Students building a hardware prototype" loading="lazy" decoding="async" draggable="false" onerror="this.remove()"></picture></div>
+          <div class="g-card"><div class="g-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 3 3 4-4 4 4"/></svg><span>g14.jpg</span></div><picture><source srcset="images/g14.webp" type="image/webp"><img src="images/g14.jpg" alt="Team celebrating a project milestone" loading="lazy" decoding="async" draggable="false" onerror="this.remove()"></picture></div>
+          <div class="g-card"><div class="g-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 3 3 4-4 4 4"/></svg><span>g15.jpg</span></div><picture><source srcset="images/g15.webp" type="image/webp"><img src="images/g15.jpg" alt="Workshop session in progress" loading="lazy" decoding="async" draggable="false" onerror="this.remove()"></picture></div>
+          <div class="g-card"><div class="g-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 3 3 4-4 4 4"/></svg><span>g16.jpg</span></div><picture><source srcset="images/g16.webp" type="image/webp"><img src="images/g16.jpg" alt="Students pair programming" loading="lazy" decoding="async" draggable="false" onerror="this.remove()"></picture></div>
+          <div class="g-card"><div class="g-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 3 3 4-4 4 4"/></svg><span>g17.jpg</span></div><picture><source srcset="images/g17.webp" type="image/webp"><img src="images/g17.jpg" alt="Presentation during a college fest" loading="lazy" decoding="async" draggable="false" onerror="this.remove()"></picture></div>
+          <div class="g-card"><div class="g-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 3 3 4-4 4 4"/></svg><span>g18.jpg</span></div><picture><source srcset="images/g18.webp" type="image/webp"><img src="images/g18.jpg" alt="Team working on a final demo" loading="lazy" decoding="async" draggable="false" onerror="this.remove()"></picture></div>
+          <div class="g-card"><div class="g-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 3 3 4-4 4 4"/></svg><span>g19.jpg</span></div><picture><source srcset="images/g19.webp" type="image/webp"><img src="images/g19.jpg" alt="Students networking at an event" loading="lazy" decoding="async" draggable="false" onerror="this.remove()"></picture></div>
+          <div class="g-card"><div class="g-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 3 3 4-4 4 4"/></svg><span>g20.jpg</span></div><picture><source srcset="images/g20.webp" type="image/webp"><img src="images/g20.jpg" alt="Hackathon team explaining their build" loading="lazy" decoding="async" draggable="false" onerror="this.remove()"></picture></div>
+        </div>
+        <p class="gallery-caption">Drag to explore</p>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="why">
+      <div class="wrap">
+        <h2 class="reveal">Why <span class="accent-text">STRAVEN</span></h2>
+        <p class="section-intro reveal">Straven is a national community for tech students in India (B.Tech, BSc, BCA, and similar). Students from different colleges meet in one place to take part in hackathons and challenges, swap skills, practise for interviews, build better resumes, and learn what college does not teach.</p>
+        <p class="section-intro reveal" style="--d: 0.12s; margin-top: 16px;">The community is shaped by member votes — members decide the events. Built by students, for students.</p>
+      </div>
+    </section>
+
+    <!-- EVENTS -->
+    <section id="events">
+      <div class="wrap">
+        <h2 class="reveal">Something big is coming.</h2>
+        <p class="section-intro reveal">A first look at what we’re planning. Stay tuned.</p>
+
+        <article class="featured-event reveal" style="--d: 0.1s">
+          <div class="tricolor" aria-hidden="true"><span class="saffron"></span><span class="white"></span><span class="green"></span></div>
+          <div class="featured-inner">
+            <h3>STRAVEN Republic Hackathon</h3>
+            <p class="featured-date">26 January 2027</p>
+            <p class="featured-tagline">“Build something that makes India better.”</p>
+            <div class="countdown" role="timer" aria-label="Countdown to 26 January 2027">
+              <div class="count-box"><span class="count-num" id="cd-days">--</span><span class="count-label">Days</span></div>
+              <div class="count-box"><span class="count-num" id="cd-hours">--</span><span class="count-label">Hours</span></div>
+              <div class="count-box"><span class="count-num" id="cd-minutes">--</span><span class="count-label">Minutes</span></div>
+              <div class="count-box"><span class="count-num" id="cd-seconds">--</span><span class="count-label">Seconds</span></div>
+            </div>
+            <button class="btn btn-disabled" type="button" disabled>Registration opening soon</button>
+          </div>
+        </article>
+
+        <div style="text-align: center; margin-top: 32px;">
+          <a class="btn btn-outline" href="events.html">Explore Events →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEET THE FOUNDER -->
+    <section id="founder" class="founder-section">
+      <div class="wrap">
+        <div class="founder-grid">
+          <div class="founder-text">
+            <h2 class="reveal">Meet the founder</h2>
+            <p class="founder-name reveal" style="--d: 0.08s">Aman Sharma</p>
+            <p class="founder-role reveal" style="--d: 0.14s">Founder, STRAVEN</p>
+            <p class="founder-bio reveal" style="--d: 0.2s">Aman Sharma is a BCA student specialising in AI &amp; ML at MMDU Ambala. He founded STRAVEN to connect college tech students across India and give them a space to learn, collaborate and build real projects.</p>
+            <!-- REPLACE: Aman Sharma's LinkedIn profile URL -->
+            <a class="linkedin-btn reveal" style="--d: 0.25s" href="#" target="_blank" rel="noopener" aria-label="Aman Sharma on LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.14 0-2.064-.926-2.064-2.065 0-1.138.924-2.065 2.064-2.065 1.14 0 2.064.927 2.064 2.065 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>
+              LinkedIn
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="soft">
+      <div class="wrap">
+        <h2 class="reveal">Questions, answered</h2>
+        <div class="faq-list reveal">
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">Who can join Straven?<span class="faq-sign" aria-hidden="true">+</span></button>
+            <div class="faq-a"><p>Tech students in India — B.Tech, BSc, BCA and similar courses — from any college.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">Is joining free?<span class="faq-sign" aria-hidden="true">+</span></button>
+            <div class="faq-a"><p>Yes. Joining the community is free.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">How do I join?<span class="faq-sign" aria-hidden="true">+</span></button>
+            <div class="faq-a"><p>Tap any Join button, add your name, college and state — you’ll be sent to your state’s WhatsApp group.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">What happens in the community?<span class="faq-sign" aria-hidden="true">+</span></button>
+            <div class="faq-a"><p>Hackathons, challenges, interview and resume prep, skill swaps with students from other colleges, and building projects with teammates. Members vote on what runs next.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA (black) -->
+    <section class="closing" id="join">
+      <div class="wrap">
+        <h2 class="reveal">Ready to <span class="accent">join?</span></h2>
+        <button class="btn btn-primary reveal js-join-open" style="--d: 0.12s" type="button">Join the Community</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER (black) -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-brand reveal">
+        <a class="logo" href="#top" aria-label="STRAVEN — back to top">
+          <img src="assets/logo.png" alt="" width="42" height="42" loading="lazy" />
+          <span>STRAVEN</span>
+        </a>
+        <p class="footer-brandline">Built by students. For students.</p>
+      </div>
+
+      <nav class="footer-cols reveal" aria-label="Footer">
+        <div class="footer-col">
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="#top">Home</a></li>
+            <li><a href="about.html">About Straven</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Community</h3>
+          <ul>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="resources.html">Resources</a></li>
+            <li><button class="footer-link-btn js-join-open" type="button">Join</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Follow us</h3>
+          <ul>
+            <!-- REPLACE: Instagram URL -->
+            <li><a href="#" target="_blank" rel="noopener">Instagram — @straven.tech</a></li>
+            <li><button class="footer-link-btn js-join-open" type="button">WhatsApp</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Resources</h3>
+          <ul>
+            <!-- REPLACE: contact email / DM link -->
+            <li><a href="#">Contact<span class="soon-tag dark" style="margin-left: 6px;">Placeholder</span></a></li>
+            <!-- REPLACE: media kit link -->
+            <li><a href="#">Media kit<span class="soon-tag dark" style="margin-left: 6px;">Placeholder</span></a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="footer-wordmark-wrap reveal">
+        <span class="footer-wordmark" aria-hidden="true">STRAVEN</span>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 STRAVEN. All rights reserved.</span>
+        <!-- REPLACE: Privacy Policy page link -->
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JOIN MODAL -->
+  <div class="modal-backdrop" id="join-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="join-title">
+      <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+      <button class="modal-close" id="join-close" type="button" aria-label="Close">&times;</button>
+
+      <form id="join-form" novalidate>
+        <h2 id="join-title">Join STRAVEN</h2>
+        <p class="modal-sub">Tell us who you are — we’ll open your state’s WhatsApp group.</p>
+
+        <div class="field">
+          <label for="join-name">Name</label>
+          <input id="join-name" name="name" type="text" autocomplete="name" required aria-describedby="err-name" />
+          <p class="field-error" id="err-name" hidden>Please enter your name.</p>
+        </div>
+
+        <div class="field">
+          <label for="join-college">College</label>
+          <input id="join-college" name="college" type="text" autocomplete="organization" required aria-describedby="err-college" />
+          <p class="field-error" id="err-college" hidden>Please enter your college.</p>
+        </div>
+
+        <div class="field">
+          <label for="join-state">State</label>
+          <select id="join-state" name="state" required aria-describedby="err-state">
+            <option value="" selected disabled>Select your state</option>
+            <optgroup label="States">
+              <option value="Andhra Pradesh">Andhra Pradesh</option>
+              <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+              <option value="Assam">Assam</option>
+              <option value="Bihar">Bihar</option>
+              <option value="Chhattisgarh">Chhattisgarh</option>
+              <option value="Goa">Goa</option>
+              <option value="Gujarat">Gujarat</option>
+              <option value="Haryana">Haryana</option>
+              <option value="Himachal Pradesh">Himachal Pradesh</option>
+              <option value="Jharkhand">Jharkhand</option>
+              <option value="Karnataka">Karnataka</option>
+              <option value="Kerala">Kerala</option>
+              <option value="Madhya Pradesh">Madhya Pradesh</option>
+              <option value="Maharashtra">Maharashtra</option>
+              <option value="Manipur">Manipur</option>
+              <option value="Meghalaya">Meghalaya</option>
+              <option value="Mizoram">Mizoram</option>
+              <option value="Nagaland">Nagaland</option>
+              <option value="Odisha">Odisha</option>
+              <option value="Punjab">Punjab</option>
+              <option value="Rajasthan">Rajasthan</option>
+              <option value="Sikkim">Sikkim</option>
+              <option value="Tamil Nadu">Tamil Nadu</option>
+              <option value="Telangana">Telangana</option>
+              <option value="Tripura">Tripura</option>
+              <option value="Uttar Pradesh">Uttar Pradesh</option>
+              <option value="Uttarakhand">Uttarakhand</option>
+              <option value="West Bengal">West Bengal</option>
+            </optgroup>
+            <optgroup label="Union Territories">
+              <option value="Andaman and Nicobar Islands">Andaman and Nicobar Islands</option>
+              <option value="Chandigarh">Chandigarh</option>
+              <option value="Dadra and Nagar Haveli and Daman and Diu">Dadra and Nagar Haveli and Daman and Diu</option>
+              <option value="Delhi (NCT)">Delhi (NCT)</option>
+              <option value="Jammu and Kashmir">Jammu and Kashmir</option>
+              <option value="Ladakh">Ladakh</option>
+              <option value="Lakshadweep">Lakshadweep</option>
+              <option value="Puducherry">Puducherry</option>
+            </optgroup>
+            <optgroup label="National Capital Region">
+              <option value="NCR">NCR</option>
+            </optgroup>
+          </select>
+          <p class="field-error" id="err-state" hidden>Please choose your state.</p>
+        </div>
+
+        <button class="btn btn-primary" type="submit">Join my state group</button>
+      </form>
+
+      <div class="success-view" id="join-success" hidden>
+        <div class="check" aria-hidden="true">✓</div>
+        <h2>Welcome aboard!</h2>
+        <p id="success-text">Opening your state’s WhatsApp group…</p>
+        <p><a class="success-link" id="success-link" href="#" target="_blank" rel="noopener">Tap here if WhatsApp didn’t open →</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ═════════════════════════════════════════════════════════════
+    // STATE_LINKS — REPLACE THESE PLACEHOLDER LINKS WITH THE REAL
+    // WHATSAPP GROUP LINK FOR EACH STATE.
+    // Keys must match the <option value="..."> in the State dropdown.
+    // ═════════════════════════════════════════════════════════════
+    const STATE_LINKS = {
+      "Andhra Pradesh": "https://chat.whatsapp.com/REPLACE_WITH_Andhra_Pradesh_GROUP_LINK",
+      "Arunachal Pradesh": "https://chat.whatsapp.com/REPLACE_WITH_Arunachal_Pradesh_GROUP_LINK",
+      "Assam": "https://chat.whatsapp.com/REPLACE_WITH_Assam_GROUP_LINK",
+      "Bihar": "https://chat.whatsapp.com/REPLACE_WITH_Bihar_GROUP_LINK",
+      "Chhattisgarh": "https://chat.whatsapp.com/REPLACE_WITH_Chhattisgarh_GROUP_LINK",
+      "Goa": "https://chat.whatsapp.com/REPLACE_WITH_Goa_GROUP_LINK",
+      "Gujarat": "https://chat.whatsapp.com/REPLACE_WITH_Gujarat_GROUP_LINK",
+      "Haryana": "https://chat.whatsapp.com/REPLACE_WITH_Haryana_GROUP_LINK",
+      "Himachal Pradesh": "https://chat.whatsapp.com/REPLACE_WITH_Himachal_Pradesh_GROUP_LINK",
+      "Jharkhand": "https://chat.whatsapp.com/REPLACE_WITH_Jharkhand_GROUP_LINK",
+      "Karnataka": "https://chat.whatsapp.com/REPLACE_WITH_Karnataka_GROUP_LINK",
+      "Kerala": "https://chat.whatsapp.com/REPLACE_WITH_Kerala_GROUP_LINK",
+      "Madhya Pradesh": "https://chat.whatsapp.com/REPLACE_WITH_Madhya_Pradesh_GROUP_LINK",
+      "Maharashtra": "https://chat.whatsapp.com/REPLACE_WITH_Maharashtra_GROUP_LINK",
+      "Manipur": "https://chat.whatsapp.com/REPLACE_WITH_Manipur_GROUP_LINK",
+      "Meghalaya": "https://chat.whatsapp.com/REPLACE_WITH_Meghalaya_GROUP_LINK",
+      "Mizoram": "https://chat.whatsapp.com/REPLACE_WITH_Mizoram_GROUP_LINK",
+      "Nagaland": "https://chat.whatsapp.com/REPLACE_WITH_Nagaland_GROUP_LINK",
+      "Odisha": "https://chat.whatsapp.com/REPLACE_WITH_Odisha_GROUP_LINK",
+      "Punjab": "https://chat.whatsapp.com/REPLACE_WITH_Punjab_GROUP_LINK",
+      "Rajasthan": "https://chat.whatsapp.com/REPLACE_WITH_Rajasthan_GROUP_LINK",
+      "Sikkim": "https://chat.whatsapp.com/REPLACE_WITH_Sikkim_GROUP_LINK",
+      "Tamil Nadu": "https://chat.whatsapp.com/REPLACE_WITH_Tamil_Nadu_GROUP_LINK",
+      "Telangana": "https://chat.whatsapp.com/REPLACE_WITH_Telangana_GROUP_LINK",
+      "Tripura": "https://chat.whatsapp.com/REPLACE_WITH_Tripura_GROUP_LINK",
+      "Uttar Pradesh": "https://chat.whatsapp.com/REPLACE_WITH_Uttar_Pradesh_GROUP_LINK",
+      "Uttarakhand": "https://chat.whatsapp.com/REPLACE_WITH_Uttarakhand_GROUP_LINK",
+      "West Bengal": "https://chat.whatsapp.com/REPLACE_WITH_West_Bengal_GROUP_LINK",
+      "Andaman and Nicobar Islands": "https://chat.whatsapp.com/REPLACE_WITH_Andaman_and_Nicobar_Islands_GROUP_LINK",
+      "Chandigarh": "https://chat.whatsapp.com/REPLACE_WITH_Chandigarh_GROUP_LINK",
+      "Dadra and Nagar Haveli and Daman and Diu": "https://chat.whatsapp.com/REPLACE_WITH_Dadra_and_Nagar_Haveli_and_Daman_and_Diu_GROUP_LINK",
+      "Delhi (NCT)": "https://chat.whatsapp.com/REPLACE_WITH_Delhi_GROUP_LINK",
+      "Jammu and Kashmir": "https://chat.whatsapp.com/REPLACE_WITH_Jammu_and_Kashmir_GROUP_LINK",
+      "Ladakh": "https://chat.whatsapp.com/REPLACE_WITH_Ladakh_GROUP_LINK",
+      "Lakshadweep": "https://chat.whatsapp.com/REPLACE_WITH_Lakshadweep_GROUP_LINK",
+      "Puducherry": "https://chat.whatsapp.com/REPLACE_WITH_Puducherry_GROUP_LINK",
+      "NCR": "https://chat.whatsapp.com/REPLACE_WITH_NCR_GROUP_LINK"
+    };
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // ── Mobile menu ─────────────────────────────────────────────
+    (function initMobileMenu() {
+      const toggle = document.getElementById("menu-toggle");
+      const menu = document.getElementById("mobile-menu");
+      if (!toggle || !menu) return;
+      function setOpen(open) {
+        menu.hidden = !open;
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      }
+      toggle.addEventListener("click", function () {
+        setOpen(menu.hidden);
+      });
+      menu.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () { setOpen(false); });
+      });
+    })();
+
+    // ── Hero rotating word ──────────────────────────────────────
+    (function initRotator() {
+      const el = document.getElementById("rotator");
+      if (!el || prefersReducedMotion) return;
+      const words = ["coders", "builders", "designers"];
+      let i = 0;
+      window.setInterval(function () {
+        el.classList.add("swap");
+        window.setTimeout(function () {
+          i = (i + 1) % words.length;
+          el.textContent = words[i];
+          el.classList.remove("swap");
+        }, 300);
+      }, 2200);
+    })();
+
+    // ── Join modal ──────────────────────────────────────────────
+    const modal = document.getElementById("join-modal");
+    const form = document.getElementById("join-form");
+    const successView = document.getElementById("join-success");
+    const successText = document.getElementById("success-text");
+    const successLink = document.getElementById("success-link");
+    const nameInput = document.getElementById("join-name");
+    const collegeInput = document.getElementById("join-college");
+    const stateSelect = document.getElementById("join-state");
+    let lastFocused = null;
+
+    function openJoinModal(preselectState) {
+      lastFocused = document.activeElement;
+      form.hidden = false;
+      successView.hidden = true;
+      if (preselectState && STATE_LINKS[preselectState]) {
+        stateSelect.value = preselectState;
+      }
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
+      (preselectState ? collegeInput : nameInput).focus();
+    }
+
+    function closeJoinModal() {
+      modal.hidden = true;
+      document.body.style.overflow = "";
+      if (lastFocused) lastFocused.focus();
+    }
+
+    document.querySelectorAll(".js-join-open").forEach(function (btn) {
+      btn.addEventListener("click", function () { openJoinModal(); });
+    });
+    document.querySelectorAll(".js-state-join").forEach(function (chip) {
+      chip.addEventListener("click", function () { openJoinModal(chip.dataset.state); });
+    });
+    document.getElementById("join-close").addEventListener("click", closeJoinModal);
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) closeJoinModal();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !modal.hidden) closeJoinModal();
+    });
+
+    function setFieldError(input, errorId, isInvalid) {
+      const err = document.getElementById(errorId);
+      err.hidden = !isInvalid;
+      input.setAttribute("aria-invalid", isInvalid ? "true" : "false");
+      return !isInvalid;
+    }
+
+    [nameInput, collegeInput].forEach(function (input) {
+      input.addEventListener("input", function () {
+        input.removeAttribute("aria-invalid");
+        document.getElementById(input === nameInput ? "err-name" : "err-college").hidden = true;
+      });
+    });
+    stateSelect.addEventListener("change", function () {
+      stateSelect.removeAttribute("aria-invalid");
+      document.getElementById("err-state").hidden = true;
+    });
+
+    // Confetti burst (vanilla canvas, muted green/grey palette)
+    function fireConfetti() {
+      if (prefersReducedMotion) return;
+      const canvas = document.getElementById("confetti-canvas");
+      const card = canvas.parentElement;
+      canvas.width = card.clientWidth;
+      canvas.height = card.clientHeight;
+      const ctx = canvas.getContext("2d");
+      const colors = ["#B6F36A", "#0E0E0E", "#5C605A", "#D8DDD3"];
+      const pieces = [];
+      for (let i = 0; i < 60; i++) {
+        pieces.push({
+          x: canvas.width / 2 + (Math.random() - 0.5) * 120,
+          y: canvas.height * 0.35,
+          vx: (Math.random() - 0.5) * 8,
+          vy: -(Math.random() * 7 + 4),
+          w: Math.random() * 6 + 4,
+          h: Math.random() * 4 + 3,
+          color: colors[i % colors.length],
+          rot: Math.random() * Math.PI,
+          vr: (Math.random() - 0.5) * 0.25
+        });
+      }
+      const start = window.performance.now();
+      function frame(now) {
+        const elapsed = now - start;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(function (p) {
+          p.vy += 0.22;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vr;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.globalAlpha = Math.max(0, 1 - elapsed / 1300);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        if (elapsed < 1300) window.requestAnimationFrame(frame);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      window.requestAnimationFrame(frame);
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const nameOk = setFieldError(nameInput, "err-name", nameInput.value.trim() === "");
+      const collegeOk = setFieldError(collegeInput, "err-college", collegeInput.value.trim() === "");
+      const stateOk = setFieldError(stateSelect, "err-state", !stateSelect.value);
+
+      if (!nameOk) { nameInput.focus(); return; }
+      if (!collegeOk) { collegeInput.focus(); return; }
+      if (!stateOk) { stateSelect.focus(); return; }
+
+      const state = stateSelect.value;
+      const link = STATE_LINKS[state];
+      const firstName = nameInput.value.trim().split(" ")[0];
+
+      successText.textContent = "Nice one, " + firstName + "! Opening the " + state + " WhatsApp group…";
+      successLink.href = link;
+      form.hidden = true;
+      successView.hidden = false;
+      fireConfetti();
+
+      window.setTimeout(function () {
+        window.open(link, "_blank", "noopener");
+        closeJoinModal();
+        form.reset();
+      }, prefersReducedMotion ? 400 : 1300);
+    });
+
+    // ── Curved 3D photo gallery ─────────────────────────────────
+    // Concave cylinder: for angle a (deg) and radius R, each card gets
+    // translateX(R*sin a) translateZ(R*(1-cos a)) rotateY(-a), so centre
+    // cards sit far/small and edge cards come closer/bigger, angled in.
+    // Auto-scrolls infinitely; drag/swipe with momentum, then resumes.
+    (function initGallery() {
+      const galleryEl = document.getElementById("gallery3d");
+      const stage = document.getElementById("gallery-stage");
+      if (!galleryEl || !stage) return;
+      const cards = Array.prototype.slice.call(stage.querySelectorAll(".g-card"));
+      if (!cards.length) return;
+
+      function galleryConfig() {
+        // Smaller radius/cards on mobile (card size itself is in CSS vars)
+        return window.innerWidth < 720
+          ? { R: 320, step: 25, autoSpeed: 5 }
+          : { R: 740, step: 18, autoSpeed: 6 };
+      }
+
+      let cfg = galleryConfig();
+      let offset = 0; // degrees
+      let velocity = prefersReducedMotion ? 0 : cfg.autoSpeed; // deg/sec
+      let dragging = false;
+      let lastX = 0, lastTime = 0, dragVelocity = 0;
+      let inView = true;
+      let rafId = null;
+      let lastFrame = 0;
+
+      function wrap180(a) {
+        return ((a + 180) % 360 + 360) % 360 - 180;
+      }
+
+      // Layout card width (offsetWidth ignores transforms), cached and
+      // refreshed on resize — used for the projected off-screen test.
+      let cardW = cards[0].offsetWidth || 215;
+
+      function render() {
+        // Only transform + opacity are animated per frame (depth sorting
+        // is handled by preserve-3d on the stage). On mobile we cap the
+        // gallery at 12 cards and skip animating the rest entirely.
+        //
+        // Recycle rule: a card is hidden only when it is FULLY off-screen
+        // (projected centre ± projected half-width past the stage edge)
+        // or edge-on/behind (|a| >= 89deg). There is deliberately NO
+        // angle-based fade: the old 62–78deg fade started while the card
+        // was still fully on-screen on wide viewports, so its light
+        // border/background showed as a thin white flash over the photo
+        // beneath it. The wrap jump at ±180deg happens while hidden.
+        const limit = window.innerWidth < 720 ? Math.min(12, cards.length) : cards.length;
+        const P = 900; // matches perspective: 900px on the stage
+        const stageHalf = stage.clientWidth / 2;
+        for (let i = 0; i < limit; i++) {
+          const a = wrap180(i * cfg.step + offset);
+          const rad = (a * Math.PI) / 180;
+          const x = cfg.R * Math.sin(rad);
+          const z = cfg.R * (1 - Math.cos(rad));
+          const card = cards[i];
+          card.style.transform =
+            "translateX(" + x.toFixed(1) + "px) translateZ(" + z.toFixed(1) + "px) rotateY(" + (-a).toFixed(2) + "deg)";
+
+          let opacity = 1;
+          const denom = P - z;
+          if (Math.abs(a) >= 89 || denom <= 0) {
+            opacity = 0;
+          } else {
+            const projCentre = x * (P / denom);
+            const projHalf = (cardW / 2) * Math.abs(Math.cos(rad)) * (P / denom) * 1.15;
+            if (projCentre - projHalf > stageHalf + 16 || projCentre + projHalf < -stageHalf - 16) {
+              opacity = 0;
+            }
+          }
+          card.style.opacity = opacity;
+          card.style.visibility = opacity === 0 ? "hidden" : "visible";
+        }
+      }
+
+      function loop(now) {
+        const dt = Math.min((now - lastFrame) / 1000, 0.05);
+        lastFrame = now;
+        if (!dragging && inView) {
+          // Ease velocity (incl. post-drag momentum) back to auto-scroll speed
+          const target = prefersReducedMotion ? 0 : cfg.autoSpeed;
+          velocity += (target - velocity) * (1 - Math.exp(-dt * 1.8));
+          offset += velocity * dt;
+        }
+        render();
+        rafId = window.requestAnimationFrame(loop);
+      }
+
+      function startLoop() {
+        if (rafId === null && !prefersReducedMotion) {
+          lastFrame = window.performance.now();
+          rafId = window.requestAnimationFrame(loop);
+        }
+      }
+
+      function stopLoop() {
+        if (rafId !== null) {
+          window.cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }
+
+      // Pause when the gallery is off-screen
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (entries) {
+          inView = entries[0].isIntersecting;
+          if (inView) startLoop(); else stopLoop();
+        }, { threshold: 0.05 }).observe(stage);
+      }
+
+      // Drag / swipe with momentum
+      stage.addEventListener("pointerdown", function (e) {
+        dragging = true;
+        galleryEl.classList.add("dragging");
+        lastX = e.clientX;
+        lastTime = window.performance.now();
+        dragVelocity = 0;
+        velocity = 0;
+        try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+
+      // Drag moves are throttled through requestAnimationFrame: pointermove
+      // only records the latest position, one frame processes it.
+      let dragRaf = null;
+      let pendingX = 0;
+      let pendingTime = 0;
+
+      function processDragMove() {
+        dragRaf = null;
+        if (!dragging) return;
+        const dx = pendingX - lastX;
+        const dt = Math.max((pendingTime - lastTime) / 1000, 0.001);
+        // Near the centre, screen px ≈ R * radians, so convert px → degrees
+        const dDeg = dx * (180 / (Math.PI * cfg.R));
+        offset += dDeg;
+        dragVelocity += (dDeg / dt - dragVelocity) * 0.5;
+        lastX = pendingX;
+        lastTime = pendingTime;
+        if (prefersReducedMotion) render();
+      }
+
+      stage.addEventListener("pointermove", function (e) {
+        if (!dragging) return;
+        pendingX = e.clientX;
+        pendingTime = window.performance.now();
+        if (dragRaf === null) {
+          dragRaf = window.requestAnimationFrame(processDragMove);
+        }
+      });
+
+      function endDrag() {
+        if (!dragging) return;
+        dragging = false;
+        if (dragRaf !== null) {
+          window.cancelAnimationFrame(dragRaf);
+          dragRaf = null;
+        }
+        galleryEl.classList.remove("dragging");
+        // Momentum: start from release velocity (clamped), easing decays
+        // it back to the auto-scroll speed in the loop above.
+        velocity = prefersReducedMotion
+          ? 0
+          : Math.max(-140, Math.min(140, dragVelocity));
+      }
+      stage.addEventListener("pointerup", endDrag);
+      stage.addEventListener("pointercancel", endDrag);
+
+      window.addEventListener("resize", function () {
+        cfg = galleryConfig();
+        cardW = cards[0].offsetWidth || cardW;
+        render();
+      });
+
+      render();
+      startLoop();
+    })();
+
+    // ── Scroll reveal (fade up once) ────────────────────────────
+    const revealEls = document.querySelectorAll(".reveal");
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+      revealEls.forEach(function (el) { el.classList.add("visible", "settled"); });
+    } else {
+      const revealObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          const delay = parseFloat(window.getComputedStyle(el).getPropertyValue("--d")) || 0;
+          el.classList.add("visible");
+          window.setTimeout(function () { el.classList.add("settled"); }, delay * 1000 + 600);
+          revealObserver.unobserve(el);
+        });
+      }, { threshold: 0.15 });
+      revealEls.forEach(function (el) { revealObserver.observe(el); });
+    }
+
+    // ── Featured event countdown (26 Jan 2027, 00:00 IST) ───────
+    (function initCountdown() {
+      const target = new Date("2027-01-26T00:00:00+05:30").getTime();
+      const daysEl = document.getElementById("cd-days");
+      const hoursEl = document.getElementById("cd-hours");
+      const minutesEl = document.getElementById("cd-minutes");
+      const secondsEl = document.getElementById("cd-seconds");
+      if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
+      function pad(n) { return String(n).padStart(2, "0"); }
+      function update() {
+        let diff = target - Date.now();
+        if (diff < 0) diff = 0;
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor(diff / 3600000) % 24;
+        const m = Math.floor(diff / 60000) % 60;
+        const s = Math.floor(diff / 1000) % 60;
+        daysEl.textContent = pad(d);
+        hoursEl.textContent = pad(h);
+        minutesEl.textContent = pad(m);
+        secondsEl.textContent = pad(s);
+      }
+      update();
+      window.setInterval(update, 1000);
+    })();
+
+    // ── FAQ accordion ───────────────────────────────────────────
+    document.querySelectorAll(".faq-item").forEach(function (item) {
+      const btn = item.querySelector(".faq-q");
+      const panel = item.querySelector(".faq-a");
+      btn.addEventListener("click", function () {
+        const isOpen = item.classList.toggle("open");
+        btn.setAttribute("aria-expanded", String(isOpen));
+        panel.style.maxHeight = isOpen ? panel.scrollHeight + "px" : "0px";
+      });
+    });
+  </script>
+</body>
+</html>
