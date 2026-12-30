@@ -428,6 +428,8 @@
     .field select option, .field select optgroup { color: #111; }
     .field [aria-invalid="true"] { border-color: #B42318; }
     .field-error { color: #B42318; font-weight: 500; font-size: 0.92rem; margin-top: 8px; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .form-note { margin-top: 14px; font-size: 0.92rem; color: var(--muted); text-align: center; }
     .modal-card .btn { width: 100%; margin-top: 6px; }
 
     .success-view { text-align: center; padding: 12px 0 4px; }
@@ -765,7 +767,9 @@
           <p class="field-error" id="err-state" hidden>Please choose your state.</p>
         </div>
 
+        <p class="field-error" id="form-save-error" role="alert" hidden>We couldn't save your details right now, but you can still join the WhatsApp group.</p>
         <button class="btn btn-primary" type="submit">Join my state group</button>
+        <p class="form-note">We only use these details to add you to the STRAVEN community.</p>
       </form>
 
       <div class="success-view" id="join-success" hidden>
@@ -777,6 +781,7 @@
     </div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script>
     // ═════════════════════════════════════════════════════════════
     // STATE_LINKS — REPLACE THESE PLACEHOLDER LINKS WITH THE REAL
@@ -823,6 +828,11 @@
       "NCR": "https://chat.whatsapp.com/REPLACE_WITH_NCR_GROUP_LINK"
     };
 
+    // Supabase (publishable/anon key only — never a secret/service_role key)
+    const SUPABASE_URL = "https://wcsmyzikudrgnhalznqb.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_B5UjL3yeuoLe6ss5Jrj7-w_TuGhQxUv";
+    const supabaseClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     // ── Mobile menu ─────────────────────────────────────────────
@@ -857,6 +867,8 @@
     function openJoinModal(preselectState) {
       lastFocused = document.activeElement;
       form.hidden = false;
+      const saveErr = document.getElementById("form-save-error");
+      if (saveErr) saveErr.hidden = true;
       successView.hidden = true;
       if (preselectState && STATE_LINKS[preselectState]) {
         stateSelect.value = preselectState;
@@ -947,7 +959,7 @@
       window.requestAnimationFrame(frame);
     }
 
-    form.addEventListener("submit", function (e) {
+    form.addEventListener("submit", async function (e) {
       e.preventDefault();
       const nameOk = setFieldError(nameInput, "err-name", nameInput.value.trim() === "");
       const collegeOk = setFieldError(collegeInput, "err-college", collegeInput.value.trim() === "");
@@ -961,6 +973,28 @@
       const link = STATE_LINKS[state];
       const firstName = nameInput.value.trim().split(" ")[0];
 
+      // Save the member to Supabase (anon INSERT only, no .select()).
+      // If saving fails we log it, show a friendly note, and still let
+      // the person continue to their WhatsApp group.
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const saveErrorEl = document.getElementById("form-save-error");
+      submitBtn.disabled = true;
+      let saveFailed = false;
+      try {
+        if (!supabaseClient) throw new Error("Supabase client unavailable");
+        const { error } = await supabaseClient.from("members").insert({
+          name: nameInput.value.trim(),
+          college: collegeInput.value.trim(),
+          state: state
+        });
+        if (error) throw error;
+      } catch (err) {
+        saveFailed = true;
+        console.error("Failed to save member:", err);
+      }
+      if (saveErrorEl) saveErrorEl.hidden = !saveFailed;
+      if (saveFailed) await new Promise(function (r) { setTimeout(r, 1800); });
+
       successText.textContent = "Nice one, " + firstName + "! Opening the " + state + " WhatsApp group…";
       successLink.href = link;
       form.hidden = true;
@@ -968,6 +1002,7 @@
       fireConfetti();
 
       window.setTimeout(function () {
+        submitBtn.disabled = false;
         window.open(link, "_blank", "noopener");
         closeJoinModal();
         form.reset();
