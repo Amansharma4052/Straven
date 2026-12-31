@@ -1102,43 +1102,42 @@
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwOg3UGL0wgrX46I_VDI03a6XHoNfqE8YsuMBpMslsHrjjeHbtAPaOoxfBWuslbeLk/exec";
 
     // ═════════════════════════════════════════════════════════════
-    // STATE_LINKS — REPLACE THESE PLACEHOLDER LINKS WITH THE REAL
-    // WHATSAPP GROUP LINK FOR EACH STATE.
+    // STATE_LINKS — WhatsApp group link for each state in the dropdown.
     // Keys must match the <option value="..."> in the State dropdown.
     // ═════════════════════════════════════════════════════════════
     const STATE_LINKS = {
-      "Uttar Pradesh": "https://chat.whatsapp.com/REPLACE_WITH_Uttar_Pradesh_GROUP_LINK",
-      "Maharashtra": "https://chat.whatsapp.com/REPLACE_WITH_Maharashtra_GROUP_LINK",
-      "Karnataka": "https://chat.whatsapp.com/REPLACE_WITH_Karnataka_GROUP_LINK",
-      "Rajasthan": "https://chat.whatsapp.com/REPLACE_WITH_Rajasthan_GROUP_LINK",
-      "Tamil Nadu": "https://chat.whatsapp.com/REPLACE_WITH_Tamil_Nadu_GROUP_LINK",
-      "Andhra Pradesh": "https://chat.whatsapp.com/REPLACE_WITH_Andhra_Pradesh_GROUP_LINK",
-      "Madhya Pradesh": "https://chat.whatsapp.com/REPLACE_WITH_Madhya_Pradesh_GROUP_LINK",
-      "Gujarat": "https://chat.whatsapp.com/REPLACE_WITH_Gujarat_GROUP_LINK",
-      "Telangana": "https://chat.whatsapp.com/REPLACE_WITH_Telangana_GROUP_LINK",
-      "West Bengal": "https://chat.whatsapp.com/REPLACE_WITH_West_Bengal_GROUP_LINK",
-      "Kerala": "https://chat.whatsapp.com/REPLACE_WITH_Kerala_GROUP_LINK",
-      "Odisha": "https://chat.whatsapp.com/REPLACE_WITH_Odisha_GROUP_LINK",
-      "Bihar": "https://chat.whatsapp.com/REPLACE_WITH_Bihar_GROUP_LINK",
-      "Haryana": "https://chat.whatsapp.com/REPLACE_WITH_Haryana_GROUP_LINK",
-      "Punjab": "https://chat.whatsapp.com/REPLACE_WITH_Punjab_GROUP_LINK",
-      "Chhattisgarh": "https://chat.whatsapp.com/REPLACE_WITH_Chhattisgarh_GROUP_LINK",
-      "Assam": "https://chat.whatsapp.com/REPLACE_WITH_Assam_GROUP_LINK",
-      "Uttarakhand": "https://chat.whatsapp.com/REPLACE_WITH_Uttarakhand_GROUP_LINK",
-      "Jharkhand": "https://chat.whatsapp.com/REPLACE_WITH_Jharkhand_GROUP_LINK",
-      "Himachal Pradesh": "https://chat.whatsapp.com/REPLACE_WITH_Himachal_Pradesh_GROUP_LINK",
-      "Jammu and Kashmir": "https://chat.whatsapp.com/REPLACE_WITH_Jammu_and_Kashmir_GROUP_LINK",
-      "Delhi": "https://chat.whatsapp.com/REPLACE_WITH_Delhi_GROUP_LINK",
-      "Manipur": "https://chat.whatsapp.com/REPLACE_WITH_Manipur_GROUP_LINK",
-      "Puducherry": "https://chat.whatsapp.com/REPLACE_WITH_Puducherry_GROUP_LINK",
-      "Meghalaya": "https://chat.whatsapp.com/REPLACE_WITH_Meghalaya_GROUP_LINK",
-      "Nagaland": "https://chat.whatsapp.com/REPLACE_WITH_Nagaland_GROUP_LINK",
-      "Goa": "https://chat.whatsapp.com/REPLACE_WITH_Goa_GROUP_LINK",
-      "Tripura": "https://chat.whatsapp.com/REPLACE_WITH_Tripura_GROUP_LINK",
-      "Arunachal Pradesh": "https://chat.whatsapp.com/REPLACE_WITH_Arunachal_Pradesh_GROUP_LINK",
-      "Mizoram": "https://chat.whatsapp.com/REPLACE_WITH_Mizoram_GROUP_LINK",
-      "Chandigarh": "https://chat.whatsapp.com/REPLACE_WITH_Chandigarh_GROUP_LINK",
-      "Sikkim": "https://chat.whatsapp.com/REPLACE_WITH_Sikkim_GROUP_LINK"
+      "Uttar Pradesh": "https://chat.whatsapp.com/EUZjZ3AgfKd9a2CYfOeSfG?s=sw&p=a&iam=2",
+      "Maharashtra": "https://chat.whatsapp.com/Dd24MiDt3hL0FyQhL0bNUh?s=sw&p=a&iam=2",
+      "Karnataka": "https://chat.whatsapp.com/BSypNqzTv2E1f4pk8hXT41?s=sw&p=a&iam=2",
+      "Rajasthan": "https://chat.whatsapp.com/Bc9jP3cmFxMKbOVfxAQq3b?s=sw&p=a&iam=2",
+      "Tamil Nadu": "https://chat.whatsapp.com/BOMo9gaLhV3DcdhrFUbCQK?s=sw&p=a&iam=2",
+      "Andhra Pradesh": "https://chat.whatsapp.com/C0AfjiUvkyDII3fdF5eJLv?s=sw&p=a&iam=2",
+      "Madhya Pradesh": "https://chat.whatsapp.com/BojGGfgnds5CQ0pQPYYPM6?s=sw&p=a&iam=2",
+      "Gujarat": "https://chat.whatsapp.com/JrUeakpmpzFL1az4CFHBd9?s=sw&p=a&iam=2",
+      "Telangana": "https://chat.whatsapp.com/CQKh0IQgKVoFbLeFLpmXSI?s=sw&p=a&iam=2",
+      "West Bengal": "https://chat.whatsapp.com/EVXQk2xpiMMHz7weL37tv6?s=sw&p=a&iam=2",
+      "Kerala": "https://chat.whatsapp.com/GpYMj1wtLqNJwZ151lCeON?s=sw&p=a&iam=2",
+      "Odisha": "https://chat.whatsapp.com/BoIfkM0swzeKMSugJab1f5?s=sw&p=a&iam=2",
+      "Bihar": "https://chat.whatsapp.com/GoLCoidmBM2FWG4elZNs0m?s=sw&p=a&iam=2",
+      "Haryana": "https://chat.whatsapp.com/JifuvKXIlWu99OpCNRxNxb?s=sw&p=a&iam=2",
+      "Punjab": "https://chat.whatsapp.com/LUrVyqaaLnc35gVTqcxAuz?s=sw&p=a&iam=2",
+      "Chhattisgarh": "https://chat.whatsapp.com/K6ycYmQFMGQFkXq93eDudX?s=sw&p=a&iam=2",
+      "Assam": "https://chat.whatsapp.com/EVLJrfjPQGG7trtt6lVyyy?s=sw&p=a&iam=2",
+      "Uttarakhand": "https://chat.whatsapp.com/JPImbl7GxEe7raIdEAyHFO?s=sw&p=a&iam=2",
+      "Jharkhand": "https://chat.whatsapp.com/B5ly3zmxXuU5pOc2VrnxRk?s=sw&p=a&iam=2",
+      "Himachal Pradesh": "https://chat.whatsapp.com/I6RDagBN40o6WyTn6j1lmn?s=sw&p=a&iam=2",
+      "Jammu and Kashmir": "https://chat.whatsapp.com/CsZXv4ObZoMC0uQYtQ9H8C?s=sw&p=a&iam=2",
+      "Delhi": "https://chat.whatsapp.com/IBwpLcymWT1KXCo9wR7HPY?s=sw&p=a&iam=2",
+      "Manipur": "https://chat.whatsapp.com/CPVtYmAXAiSBp5sjS0gQUT?s=sw&p=a&iam=2",
+      "Puducherry": "https://chat.whatsapp.com/GcMnPtjlR9s1XacscgrUg0?s=sw&p=a&iam=2",
+      "Meghalaya": "https://chat.whatsapp.com/DXusS3zh8M61LQOL2ffJET?s=sw&p=a&iam=2",
+      "Nagaland": "https://chat.whatsapp.com/KoeO6v93gGDA7BAhD8uiha?s=sw&p=a&iam=2",
+      "Goa": "https://chat.whatsapp.com/CFpW9sDJqeo636BIlMGli7?s=sw&p=a&iam=2",
+      "Tripura": "https://chat.whatsapp.com/GAblZCwhR8h62Jz1ZEQw5k?s=sw&p=a&iam=2",
+      "Arunachal Pradesh": "https://chat.whatsapp.com/E7ET2AJReSbJXNnBo9GZvW?s=sw&p=a&iam=2",
+      "Mizoram": "https://chat.whatsapp.com/En485LCVSFVDTvYCQdi4HC?s=sw&p=a&iam=2",
+      "Chandigarh": "https://chat.whatsapp.com/Fe5BVoAOivPHVfiYRQw4Bo?s=sw&p=a&iam=2",
+      "Sikkim": "https://chat.whatsapp.com/LIjI2V786aM6jHI47rodDB?s=sw&p=a&iam=2"
     };
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
