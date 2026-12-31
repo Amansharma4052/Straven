@@ -544,6 +544,59 @@
       display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: center;
     }
 
+    /* ── Multi-step join form ── */
+    .progress-track {
+      height: 6px;
+      background: var(--line);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 14.28%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .step-count { font-size: 0.9rem; font-weight: 600; color: var(--muted); margin-bottom: 18px; }
+    .form-steps { position: relative; overflow: hidden; }
+    .form-step { display: none; }
+    .form-step.active { display: block; animation: stepIn 0.35s ease; }
+    .form-steps[data-dir="back"] .form-step.active { animation-name: stepInBack; }
+    @keyframes stepIn {
+      from { opacity: 0; transform: translateX(24px); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes stepInBack {
+      from { opacity: 0; transform: translateX(-24px); }
+      to { opacity: 1; transform: none; }
+    }
+    .field-label { display: block; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .chip {
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: inherit; font-size: 15px; font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    }
+    .chip:hover { border-color: var(--accent); }
+    .chip.active { background: #0E0E0E; color: #FFFFFF; border-color: #0E0E0E; }
+    .form-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 26px; }
+    .modal-card .form-nav .btn { width: auto; }
+    .form-nav #step-next { flex: 1; }
+    .hp-field {
+      position: absolute; left: -9999px; top: -9999px;
+      width: 1px; height: 1px; overflow: hidden;
+    }
+    .form-note { margin-top: 16px; font-size: 0.92rem; color: var(--muted); text-align: center; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
     /* ── Scroll reveal ── */
     .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.55s ease, transform 0.55s ease; }
     .reveal.visible { opacity: 1; transform: none; transition-delay: var(--d, 0s); }
@@ -901,75 +954,133 @@
         <h2 id="join-title">Join STRAVEN</h2>
         <p class="modal-sub">Tell us who you are — we’ll open your state’s WhatsApp group.</p>
 
-        <div class="field">
-          <label for="join-name">Name</label>
-          <input id="join-name" name="name" type="text" autocomplete="name" required aria-describedby="err-name" />
-          <p class="field-error" id="err-name" hidden>Please enter your name.</p>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+        <p class="step-count" id="step-count">Step 1 of 7</p>
+
+        <div class="form-steps" id="form-steps" data-dir="fwd">
+          <div class="form-step active" data-step="0">
+            <div class="field">
+              <label for="join-name">Full name</label>
+              <input id="join-name" name="name" type="text" autocomplete="name" required aria-describedby="err-name" />
+              <p class="field-error" id="err-name" hidden>Please enter your full name.</p>
+            </div>
+          </div>
+
+          <div class="form-step" data-step="1">
+            <div class="field">
+              <label for="join-email">Email</label>
+              <input id="join-email" name="email" type="email" autocomplete="email" required aria-describedby="err-email" />
+              <p class="field-error" id="err-email" hidden>Please enter a valid email address.</p>
+            </div>
+          </div>
+
+          <div class="form-step" data-step="2">
+            <div class="field">
+              <label for="join-college">College name</label>
+              <input id="join-college" name="college" type="text" autocomplete="organization" required aria-describedby="err-college" />
+              <p class="field-error" id="err-college" hidden>Please enter your college name.</p>
+            </div>
+          </div>
+
+          <div class="form-step" data-step="3">
+            <div class="field">
+              <label for="join-course">Course</label>
+              <select id="join-course" name="course" required aria-describedby="err-course">
+                <option value="" selected disabled>Select your course</option>
+                <option value="BTech">BTech</option>
+                <option value="BCA">BCA</option>
+                <option value="BSc">BSc</option>
+                <option value="MCA">MCA</option>
+                <option value="MTech">MTech</option>
+                <option value="Diploma">Diploma</option>
+                <option value="Other">Other</option>
+              </select>
+              <p class="field-error" id="err-course" hidden>Please choose your course.</p>
+            </div>
+          </div>
+
+          <div class="form-step" data-step="4">
+            <div class="field">
+              <span class="field-label" id="year-label">Year</span>
+              <div class="chip-row" id="year-chips" role="radiogroup" aria-labelledby="year-label">
+                <button type="button" class="chip" data-value="1st" role="radio" aria-checked="false">1st</button>
+                <button type="button" class="chip" data-value="2nd" role="radio" aria-checked="false">2nd</button>
+                <button type="button" class="chip" data-value="3rd" role="radio" aria-checked="false">3rd</button>
+                <button type="button" class="chip" data-value="4th" role="radio" aria-checked="false">4th</button>
+                <button type="button" class="chip" data-value="Graduated" role="radio" aria-checked="false">Graduated</button>
+              </div>
+              <p class="field-error" id="err-year" hidden>Please select your year.</p>
+            </div>
+          </div>
+
+          <div class="form-step" data-step="5">
+            <div class="field">
+              <label for="join-state">State</label>
+              <select id="join-state" name="state" required aria-describedby="err-state">
+                <option value="" selected disabled>Select your state</option>
+                <option value="Andhra Pradesh">Andhra Pradesh</option>
+                <option value="Assam">Assam</option>
+                <option value="Bihar">Bihar</option>
+                <option value="Chandigarh">Chandigarh</option>
+                <option value="Chhattisgarh">Chhattisgarh</option>
+                <option value="Delhi NCR">Delhi NCR</option>
+                <option value="Goa">Goa</option>
+                <option value="Gujarat">Gujarat</option>
+                <option value="Haryana">Haryana</option>
+                <option value="Himachal Pradesh">Himachal Pradesh</option>
+                <option value="Jharkhand">Jharkhand</option>
+                <option value="Karnataka">Karnataka</option>
+                <option value="Kerala">Kerala</option>
+                <option value="Madhya Pradesh">Madhya Pradesh</option>
+                <option value="Maharashtra">Maharashtra</option>
+                <option value="Odisha">Odisha</option>
+                <option value="Punjab">Punjab</option>
+                <option value="Rajasthan">Rajasthan</option>
+                <option value="Tamil Nadu">Tamil Nadu</option>
+                <option value="Telangana">Telangana</option>
+                <option value="Uttar Pradesh">Uttar Pradesh</option>
+                <option value="Uttarakhand">Uttarakhand</option>
+                <option value="West Bengal">West Bengal</option>
+                <option value="Jammu and Kashmir">Jammu and Kashmir</option>
+                <option value="North East States">North East States</option>
+                <option value="Islands and Other UTs">Islands and Other UTs</option>
+              </select>
+              <p class="field-error" id="err-state" hidden>Please choose your state.</p>
+            </div>
+          </div>
+
+          <div class="form-step" data-step="6">
+            <div class="field">
+              <span class="field-label" id="source-label">How did you hear about STRAVEN?</span>
+              <div class="chip-row" id="source-chips" role="radiogroup" aria-labelledby="source-label">
+                <button type="button" class="chip" data-value="Instagram" role="radio" aria-checked="false">Instagram</button>
+                <button type="button" class="chip" data-value="WhatsApp" role="radio" aria-checked="false">WhatsApp</button>
+                <button type="button" class="chip" data-value="Friend" role="radio" aria-checked="false">Friend</button>
+                <button type="button" class="chip" data-value="College" role="radio" aria-checked="false">College</button>
+                <button type="button" class="chip" data-value="LinkedIn" role="radio" aria-checked="false">LinkedIn</button>
+                <button type="button" class="chip" data-value="Other" role="radio" aria-checked="false">Other</button>
+              </div>
+              <p class="field-error" id="err-source" hidden>Please choose one.</p>
+            </div>
+          </div>
         </div>
 
-        <div class="field">
-          <label for="join-college">College</label>
-          <input id="join-college" name="college" type="text" autocomplete="organization" required aria-describedby="err-college" />
-          <p class="field-error" id="err-college" hidden>Please enter your college.</p>
+        <div class="hp-field" aria-hidden="true">
+          <label>Website <input id="join-website" name="website" type="text" tabindex="-1" autocomplete="off" /></label>
         </div>
 
-        <div class="field">
-          <label for="join-state">State</label>
-          <select id="join-state" name="state" required aria-describedby="err-state">
-            <option value="" selected disabled>Select your state</option>
-            <optgroup label="States">
-              <option value="Andhra Pradesh">Andhra Pradesh</option>
-              <option value="Arunachal Pradesh">Arunachal Pradesh</option>
-              <option value="Assam">Assam</option>
-              <option value="Bihar">Bihar</option>
-              <option value="Chhattisgarh">Chhattisgarh</option>
-              <option value="Goa">Goa</option>
-              <option value="Gujarat">Gujarat</option>
-              <option value="Haryana">Haryana</option>
-              <option value="Himachal Pradesh">Himachal Pradesh</option>
-              <option value="Jharkhand">Jharkhand</option>
-              <option value="Karnataka">Karnataka</option>
-              <option value="Kerala">Kerala</option>
-              <option value="Madhya Pradesh">Madhya Pradesh</option>
-              <option value="Maharashtra">Maharashtra</option>
-              <option value="Manipur">Manipur</option>
-              <option value="Meghalaya">Meghalaya</option>
-              <option value="Mizoram">Mizoram</option>
-              <option value="Nagaland">Nagaland</option>
-              <option value="Odisha">Odisha</option>
-              <option value="Punjab">Punjab</option>
-              <option value="Rajasthan">Rajasthan</option>
-              <option value="Sikkim">Sikkim</option>
-              <option value="Tamil Nadu">Tamil Nadu</option>
-              <option value="Telangana">Telangana</option>
-              <option value="Tripura">Tripura</option>
-              <option value="Uttar Pradesh">Uttar Pradesh</option>
-              <option value="Uttarakhand">Uttarakhand</option>
-              <option value="West Bengal">West Bengal</option>
-            </optgroup>
-            <optgroup label="Union Territories">
-              <option value="Andaman and Nicobar Islands">Andaman and Nicobar Islands</option>
-              <option value="Chandigarh">Chandigarh</option>
-              <option value="Dadra and Nagar Haveli and Daman and Diu">Dadra and Nagar Haveli and Daman and Diu</option>
-              <option value="Delhi (NCT)">Delhi (NCT)</option>
-              <option value="Jammu and Kashmir">Jammu and Kashmir</option>
-              <option value="Ladakh">Ladakh</option>
-              <option value="Lakshadweep">Lakshadweep</option>
-              <option value="Puducherry">Puducherry</option>
-            </optgroup>
-            <optgroup label="National Capital Region">
-              <option value="NCR">NCR</option>
-            </optgroup>
-          </select>
-          <p class="field-error" id="err-state" hidden>Please choose your state.</p>
-        </div>
+        <p class="field-error" id="form-save-error" role="alert" hidden>We couldn't save your details right now, but you can still join the WhatsApp group.</p>
 
-        <button class="btn btn-primary" type="submit">Join my state group</button>
+        <div class="form-nav">
+          <button class="btn btn-outline" id="step-back" type="button" style="visibility: hidden">Back</button>
+          <button class="btn btn-primary" id="step-next" type="button">Next</button>
+        </div>
+        <p class="form-note">We save your details to manage the community.</p>
       </form>
 
       <div class="success-view" id="join-success" hidden>
         <div class="check" aria-hidden="true">✓</div>
-        <h2>Welcome aboard!</h2>
+        <h2 id="success-title">Welcome aboard!</h2>
         <p id="success-text">Opening your state’s WhatsApp group…</p>
         <p><a class="success-link" id="success-link" href="#" target="_blank" rel="noopener">Tap here if WhatsApp didn’t open →</a></p>
       </div>
@@ -978,16 +1089,23 @@
 
   <script>
     // ═════════════════════════════════════════════════════════════
+    // APPS_SCRIPT_URL — paste your deployed Google Apps Script
+    // web app URL here (see apps-script.gs in this folder).
+    // ═════════════════════════════════════════════════════════════
+    const APPS_SCRIPT_URL = "PASTE_URL_HERE";
+
+    // ═════════════════════════════════════════════════════════════
     // STATE_LINKS — REPLACE THESE PLACEHOLDER LINKS WITH THE REAL
     // WHATSAPP GROUP LINK FOR EACH STATE.
     // Keys must match the <option value="..."> in the State dropdown.
     // ═════════════════════════════════════════════════════════════
     const STATE_LINKS = {
       "Andhra Pradesh": "https://chat.whatsapp.com/REPLACE_WITH_Andhra_Pradesh_GROUP_LINK",
-      "Arunachal Pradesh": "https://chat.whatsapp.com/REPLACE_WITH_Arunachal_Pradesh_GROUP_LINK",
       "Assam": "https://chat.whatsapp.com/REPLACE_WITH_Assam_GROUP_LINK",
       "Bihar": "https://chat.whatsapp.com/REPLACE_WITH_Bihar_GROUP_LINK",
+      "Chandigarh": "https://chat.whatsapp.com/REPLACE_WITH_Chandigarh_GROUP_LINK",
       "Chhattisgarh": "https://chat.whatsapp.com/REPLACE_WITH_Chhattisgarh_GROUP_LINK",
+      "Delhi NCR": "https://chat.whatsapp.com/REPLACE_WITH_Delhi_NCR_GROUP_LINK",
       "Goa": "https://chat.whatsapp.com/REPLACE_WITH_Goa_GROUP_LINK",
       "Gujarat": "https://chat.whatsapp.com/REPLACE_WITH_Gujarat_GROUP_LINK",
       "Haryana": "https://chat.whatsapp.com/REPLACE_WITH_Haryana_GROUP_LINK",
@@ -997,29 +1115,17 @@
       "Kerala": "https://chat.whatsapp.com/REPLACE_WITH_Kerala_GROUP_LINK",
       "Madhya Pradesh": "https://chat.whatsapp.com/REPLACE_WITH_Madhya_Pradesh_GROUP_LINK",
       "Maharashtra": "https://chat.whatsapp.com/REPLACE_WITH_Maharashtra_GROUP_LINK",
-      "Manipur": "https://chat.whatsapp.com/REPLACE_WITH_Manipur_GROUP_LINK",
-      "Meghalaya": "https://chat.whatsapp.com/REPLACE_WITH_Meghalaya_GROUP_LINK",
-      "Mizoram": "https://chat.whatsapp.com/REPLACE_WITH_Mizoram_GROUP_LINK",
-      "Nagaland": "https://chat.whatsapp.com/REPLACE_WITH_Nagaland_GROUP_LINK",
       "Odisha": "https://chat.whatsapp.com/REPLACE_WITH_Odisha_GROUP_LINK",
       "Punjab": "https://chat.whatsapp.com/REPLACE_WITH_Punjab_GROUP_LINK",
       "Rajasthan": "https://chat.whatsapp.com/REPLACE_WITH_Rajasthan_GROUP_LINK",
-      "Sikkim": "https://chat.whatsapp.com/REPLACE_WITH_Sikkim_GROUP_LINK",
       "Tamil Nadu": "https://chat.whatsapp.com/REPLACE_WITH_Tamil_Nadu_GROUP_LINK",
       "Telangana": "https://chat.whatsapp.com/REPLACE_WITH_Telangana_GROUP_LINK",
-      "Tripura": "https://chat.whatsapp.com/REPLACE_WITH_Tripura_GROUP_LINK",
       "Uttar Pradesh": "https://chat.whatsapp.com/REPLACE_WITH_Uttar_Pradesh_GROUP_LINK",
       "Uttarakhand": "https://chat.whatsapp.com/REPLACE_WITH_Uttarakhand_GROUP_LINK",
       "West Bengal": "https://chat.whatsapp.com/REPLACE_WITH_West_Bengal_GROUP_LINK",
-      "Andaman and Nicobar Islands": "https://chat.whatsapp.com/REPLACE_WITH_Andaman_and_Nicobar_Islands_GROUP_LINK",
-      "Chandigarh": "https://chat.whatsapp.com/REPLACE_WITH_Chandigarh_GROUP_LINK",
-      "Dadra and Nagar Haveli and Daman and Diu": "https://chat.whatsapp.com/REPLACE_WITH_Dadra_and_Nagar_Haveli_and_Daman_and_Diu_GROUP_LINK",
-      "Delhi (NCT)": "https://chat.whatsapp.com/REPLACE_WITH_Delhi_GROUP_LINK",
       "Jammu and Kashmir": "https://chat.whatsapp.com/REPLACE_WITH_Jammu_and_Kashmir_GROUP_LINK",
-      "Ladakh": "https://chat.whatsapp.com/REPLACE_WITH_Ladakh_GROUP_LINK",
-      "Lakshadweep": "https://chat.whatsapp.com/REPLACE_WITH_Lakshadweep_GROUP_LINK",
-      "Puducherry": "https://chat.whatsapp.com/REPLACE_WITH_Puducherry_GROUP_LINK",
-      "NCR": "https://chat.whatsapp.com/REPLACE_WITH_NCR_GROUP_LINK"
+      "North East States": "https://chat.whatsapp.com/REPLACE_WITH_North_East_States_GROUP_LINK",
+      "Islands and Other UTs": "https://chat.whatsapp.com/REPLACE_WITH_Islands_and_Other_UTs_GROUP_LINK"
     };
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1058,27 +1164,144 @@
       }, 2200);
     })();
 
-    // ── Join modal ──────────────────────────────────────────────
+    // ── Join modal (multi-step) ─────────────────────────────────
     const modal = document.getElementById("join-modal");
     const form = document.getElementById("join-form");
     const successView = document.getElementById("join-success");
+    const successTitle = document.getElementById("success-title");
     const successText = document.getElementById("success-text");
     const successLink = document.getElementById("success-link");
     const nameInput = document.getElementById("join-name");
+    const emailInput = document.getElementById("join-email");
     const collegeInput = document.getElementById("join-college");
+    const courseSelect = document.getElementById("join-course");
     const stateSelect = document.getElementById("join-state");
+    const websiteInput = document.getElementById("join-website");
+    const stepsWrap = document.getElementById("form-steps");
+    const stepsEls = Array.prototype.slice.call(document.querySelectorAll(".form-step"));
+    const progressFill = document.getElementById("progress-fill");
+    const stepCountEl = document.getElementById("step-count");
+    const backBtn = document.getElementById("step-back");
+    const nextBtn = document.getElementById("step-next");
+    const saveErrorEl = document.getElementById("form-save-error");
+    const totalSteps = stepsEls.length;
     let lastFocused = null;
+    let currentStep = 0;
+    let selectedYear = "";
+    let selectedSource = "";
+
+    function setFieldError(input, errorId, isInvalid) {
+      const err = document.getElementById(errorId);
+      err.hidden = !isInvalid;
+      input.setAttribute("aria-invalid", isInvalid ? "true" : "false");
+      return !isInvalid;
+    }
+
+    function validateStep(step) {
+      switch (step) {
+        case 0:
+          return setFieldError(nameInput, "err-name", nameInput.value.trim() === "");
+        case 1:
+          return setFieldError(emailInput, "err-email", !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim()));
+        case 2:
+          return setFieldError(collegeInput, "err-college", collegeInput.value.trim() === "");
+        case 3:
+          return setFieldError(courseSelect, "err-course", !courseSelect.value);
+        case 4: {
+          const ok = selectedYear !== "";
+          document.getElementById("err-year").hidden = ok;
+          return ok;
+        }
+        case 5:
+          return setFieldError(stateSelect, "err-state", !stateSelect.value);
+        case 6: {
+          const ok = selectedSource !== "";
+          document.getElementById("err-source").hidden = ok;
+          return ok;
+        }
+        default:
+          return true;
+      }
+    }
+
+    function firstFocusable(step) {
+      return stepsEls[step].querySelector("input:not(#join-website), select, button.chip");
+    }
+
+    function updateWizardUI(dir) {
+      stepsWrap.dataset.dir = dir === "back" ? "back" : "fwd";
+      stepsEls.forEach(function (el, i) {
+        el.classList.toggle("active", i === currentStep);
+      });
+      const active = stepsEls[currentStep];
+      active.style.animation = "none";
+      void active.offsetWidth; // restart the slide animation
+      active.style.animation = "";
+      progressFill.style.width = ((currentStep + 1) / totalSteps * 100) + "%";
+      stepCountEl.textContent = "Step " + (currentStep + 1) + " of " + totalSteps;
+      backBtn.style.visibility = currentStep === 0 ? "hidden" : "visible";
+      if (currentStep === totalSteps - 1) {
+        nextBtn.type = "submit";
+        nextBtn.textContent = "Join STRAVEN";
+      } else {
+        nextBtn.type = "button";
+        nextBtn.textContent = "Next";
+      }
+    }
+
+    function goNext() {
+      if (!validateStep(currentStep)) {
+        const f = firstFocusable(currentStep);
+        if (f) f.focus();
+        return;
+      }
+      if (currentStep < totalSteps - 1) {
+        currentStep++;
+        updateWizardUI("fwd");
+        const f = firstFocusable(currentStep);
+        if (f) f.focus();
+      }
+    }
+
+    function goBack() {
+      if (currentStep > 0) {
+        currentStep--;
+        updateWizardUI("back");
+        const f = firstFocusable(currentStep);
+        if (f) f.focus();
+      }
+    }
+
+    function resetWizard() {
+      currentStep = 0;
+      selectedYear = "";
+      selectedSource = "";
+      document.querySelectorAll(".chip.active").forEach(function (chip) {
+        chip.classList.remove("active");
+        chip.setAttribute("aria-checked", "false");
+      });
+      ["err-name", "err-email", "err-college", "err-course", "err-year", "err-state", "err-source"].forEach(function (id) {
+        document.getElementById(id).hidden = true;
+      });
+      [nameInput, emailInput, collegeInput, courseSelect, stateSelect].forEach(function (input) {
+        input.removeAttribute("aria-invalid");
+      });
+      if (saveErrorEl) saveErrorEl.hidden = true;
+      updateWizardUI("fwd");
+    }
 
     function openJoinModal(preselectState) {
       lastFocused = document.activeElement;
       form.hidden = false;
       successView.hidden = true;
-      if (preselectState && STATE_LINKS[preselectState]) {
-        stateSelect.value = preselectState;
+      resetWizard();
+      if (preselectState) {
+        const mapped = preselectState === "NCR" ? "Delhi NCR" : preselectState;
+        if (STATE_LINKS[mapped]) stateSelect.value = mapped;
       }
       modal.hidden = false;
       document.body.style.overflow = "hidden";
-      (preselectState ? collegeInput : nameInput).focus();
+      nameInput.focus();
     }
 
     function closeJoinModal() {
@@ -1101,22 +1324,56 @@
       if (e.key === "Escape" && !modal.hidden) closeJoinModal();
     });
 
-    function setFieldError(input, errorId, isInvalid) {
-      const err = document.getElementById(errorId);
-      err.hidden = !isInvalid;
-      input.setAttribute("aria-invalid", isInvalid ? "true" : "false");
-      return !isInvalid;
-    }
+    backBtn.addEventListener("click", goBack);
+    nextBtn.addEventListener("click", function () {
+      if (nextBtn.type === "button") goNext();
+    });
 
-    [nameInput, collegeInput].forEach(function (input) {
-      input.addEventListener("input", function () {
-        input.removeAttribute("aria-invalid");
-        document.getElementById(input === nameInput ? "err-name" : "err-college").hidden = true;
+    // Enter moves ahead (on the last step it submits via the form)
+    form.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter") return;
+      const t = e.target;
+      if (t && (t.tagName === "INPUT" || t.tagName === "SELECT") && t.id !== "join-website") {
+        e.preventDefault();
+        if (currentStep < totalSteps - 1) goNext();
+        else form.requestSubmit();
+      }
+    });
+
+    // Clear a step's error as the person fills it in
+    [[nameInput, "err-name"], [emailInput, "err-email"], [collegeInput, "err-college"]].forEach(function (pair) {
+      pair[0].addEventListener("input", function () {
+        pair[0].removeAttribute("aria-invalid");
+        document.getElementById(pair[1]).hidden = true;
       });
     });
-    stateSelect.addEventListener("change", function () {
-      stateSelect.removeAttribute("aria-invalid");
-      document.getElementById("err-state").hidden = true;
+    [[courseSelect, "err-course"], [stateSelect, "err-state"]].forEach(function (pair) {
+      pair[0].addEventListener("change", function () {
+        pair[0].removeAttribute("aria-invalid");
+        document.getElementById(pair[1]).hidden = true;
+      });
+    });
+
+    // Chip groups (year / source)
+    document.querySelectorAll(".chip-row").forEach(function (row) {
+      row.querySelectorAll(".chip").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          row.querySelectorAll(".chip").forEach(function (c) {
+            c.classList.remove("active");
+            c.setAttribute("aria-checked", "false");
+          });
+          chip.classList.add("active");
+          chip.setAttribute("aria-checked", "true");
+          if (row.id === "year-chips") {
+            selectedYear = chip.dataset.value;
+            document.getElementById("err-year").hidden = true;
+          }
+          if (row.id === "source-chips") {
+            selectedSource = chip.dataset.value;
+            document.getElementById("err-source").hidden = true;
+          }
+        });
+      });
     });
 
     // Confetti burst (vanilla canvas, muted green/grey palette)
@@ -1165,21 +1422,64 @@
       window.requestAnimationFrame(frame);
     }
 
-    form.addEventListener("submit", function (e) {
+    form.addEventListener("submit", async function (e) {
       e.preventDefault();
-      const nameOk = setFieldError(nameInput, "err-name", nameInput.value.trim() === "");
-      const collegeOk = setFieldError(collegeInput, "err-college", collegeInput.value.trim() === "");
-      const stateOk = setFieldError(stateSelect, "err-state", !stateSelect.value);
 
-      if (!nameOk) { nameInput.focus(); return; }
-      if (!collegeOk) { collegeInput.focus(); return; }
-      if (!stateOk) { stateSelect.focus(); return; }
+      // Re-validate every step; jump to the first invalid one
+      let firstInvalid = -1;
+      for (let i = 0; i < totalSteps; i++) {
+        if (!validateStep(i) && firstInvalid < 0) firstInvalid = i;
+      }
+      if (firstInvalid >= 0) {
+        currentStep = firstInvalid;
+        updateWizardUI("back");
+        const f = firstFocusable(currentStep);
+        if (f) f.focus();
+        return;
+      }
 
-      const state = stateSelect.value;
-      const link = STATE_LINKS[state];
-      const firstName = nameInput.value.trim().split(" ")[0];
+      const data = {
+        name: nameInput.value.trim(),
+        email: emailInput.value.trim(),
+        college: collegeInput.value.trim(),
+        course: courseSelect.value,
+        year: selectedYear,
+        state: stateSelect.value,
+        source: selectedSource
+      };
+      const link = STATE_LINKS[data.state];
+      const firstName = data.name.split(" ")[0];
+      const isBotTrapFilled = websiteInput.value.trim() !== "";
 
-      successText.textContent = "Nice one, " + firstName + "! Opening the " + state + " WhatsApp group…";
+      // Save to the Google Sheet via the Apps Script web app.
+      // Even if saving fails, the person still continues to WhatsApp.
+      nextBtn.disabled = true;
+      let saveFailed = false;
+      if (!isBotTrapFilled) {
+        if (APPS_SCRIPT_URL === "PASTE_URL_HERE") {
+          saveFailed = true;
+          console.error("Failed to save member: APPS_SCRIPT_URL is not configured yet (paste the deployed web app URL).");
+        } else {
+          try {
+            await fetch(APPS_SCRIPT_URL, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "text/plain" },
+              body: JSON.stringify(data)
+            });
+          } catch (err) {
+            saveFailed = true;
+            console.error("Failed to save member:", err);
+          }
+        }
+      }
+      if (saveErrorEl) saveErrorEl.hidden = !saveFailed;
+      if (saveFailed) await new Promise(function (r) { setTimeout(r, 1800); });
+
+      successTitle.textContent = "You're in, " + firstName + "!";
+      successText.textContent = saveFailed
+        ? "We couldn't save your details right now, but we've opened your WhatsApp group — see you there!"
+        : "Opening the " + data.state + " WhatsApp group…";
       successLink.href = link;
       form.hidden = true;
       successView.hidden = false;
@@ -1189,8 +1489,11 @@
         window.open(link, "_blank", "noopener");
         closeJoinModal();
         form.reset();
+        resetWizard();
+        nextBtn.disabled = false;
       }, prefersReducedMotion ? 400 : 1300);
     });
+
     // ── Curved 3D photo gallery ─────────────────────────────────
     // Concave cylinder: for angle a (deg) and radius R, each card gets
     // translateX(R*sin a) translateZ(R*(1-cos a)) rotateY(-a), so centre
