@@ -601,13 +601,13 @@
         <div class="resource-group" data-category="Web dev">
           <h2 class="group-title reveal">Web dev</h2>
           <div class="resource-grid">
-            <a class="resource-card reveal" href="https://www.freecodecamp.org" target="_blank" rel="noopener" data-search="freecodecamp web dev coding curriculum certifications">
+            <a class="resource-card reveal" href="https://www.freecodecamp.org" target="_blank" rel="noopener noreferrer" data-search="freecodecamp web dev coding curriculum certifications">
               <span class="resource-domain">freecodecamp.org</span>
               <h3>freeCodeCamp</h3>
               <p>Free coding curriculum and certifications.</p>
               <span class="resource-open">Open ↗</span>
             </a>
-            <a class="resource-card reveal" href="https://developer.mozilla.org" target="_blank" rel="noopener" data-search="mdn web docs mozilla documentation html css javascript" style="--d: 0.08s">
+            <a class="resource-card reveal" href="https://developer.mozilla.org" target="_blank" rel="noopener noreferrer" data-search="mdn web docs mozilla documentation html css javascript" style="--d: 0.08s">
               <span class="resource-domain">developer.mozilla.org</span>
               <h3>MDN Web Docs</h3>
               <p>Web platform documentation by Mozilla.</p>
@@ -619,7 +619,7 @@
         <div class="resource-group" data-category="Roadmaps">
           <h2 class="group-title reveal">Roadmaps</h2>
           <div class="resource-grid">
-            <a class="resource-card reveal" href="https://roadmap.sh" target="_blank" rel="noopener" data-search="roadmap.sh developer roadmaps learning paths">
+            <a class="resource-card reveal" href="https://roadmap.sh" target="_blank" rel="noopener noreferrer" data-search="roadmap.sh developer roadmaps learning paths">
               <span class="resource-domain">roadmap.sh</span>
               <h3>roadmap.sh</h3>
               <p>Developer roadmaps and learning paths.</p>
@@ -631,7 +631,7 @@
         <div class="resource-group" data-category="DSA and interviews">
           <h2 class="group-title reveal">DSA and interviews</h2>
           <div class="resource-grid">
-            <a class="resource-card reveal" href="https://neetcode.io" target="_blank" rel="noopener" data-search="neetcode dsa data structures algorithms interview preparation">
+            <a class="resource-card reveal" href="https://neetcode.io" target="_blank" rel="noopener noreferrer" data-search="neetcode dsa data structures algorithms interview preparation">
               <span class="resource-domain">neetcode.io</span>
               <h3>NeetCode</h3>
               <p>Data structures, algorithms and interview preparation.</p>
@@ -643,7 +643,7 @@
         <div class="resource-group" data-category="Programming basics">
           <h2 class="group-title reveal">Programming basics</h2>
           <div class="resource-grid">
-            <a class="resource-card reveal" href="https://cs50.harvard.edu/x" target="_blank" rel="noopener" data-search="cs50 harvard introduction computer science programming basics">
+            <a class="resource-card reveal" href="https://cs50.harvard.edu/x" target="_blank" rel="noopener noreferrer" data-search="cs50 harvard introduction computer science programming basics">
               <span class="resource-domain">cs50.harvard.edu/x</span>
               <h3>CS50</h3>
               <p>Harvard’s introduction to computer science course.</p>
@@ -655,7 +655,7 @@
         <div class="resource-group" data-category="AI and ML">
           <h2 class="group-title reveal">AI and ML</h2>
           <div class="resource-grid">
-            <a class="resource-card reveal" href="https://www.kaggle.com/learn" target="_blank" rel="noopener" data-search="kaggle learn ai machine learning courses data science">
+            <a class="resource-card reveal" href="https://www.kaggle.com/learn" target="_blank" rel="noopener noreferrer" data-search="kaggle learn ai machine learning courses data science">
               <span class="resource-domain">kaggle.com/learn</span>
               <h3>Kaggle Learn</h3>
               <p>Hands-on AI and machine learning courses.</p>
@@ -667,7 +667,7 @@
         <div class="resource-group" data-category="Student perks">
           <h2 class="group-title reveal">Student perks</h2>
           <div class="resource-grid">
-            <a class="resource-card reveal" href="https://education.github.com/pack" target="_blank" rel="noopener" data-search="github student developer pack perks tools education">
+            <a class="resource-card reveal" href="https://education.github.com/pack" target="_blank" rel="noopener noreferrer" data-search="github student developer pack perks tools education">
               <span class="resource-domain">education.github.com/pack</span>
               <h3>GitHub Student Developer Pack</h3>
               <p>Student perks and developer tools from GitHub.</p>
@@ -715,8 +715,8 @@
         <div class="footer-col">
           <h3>Follow us</h3>
           <ul>
-            <li><a href="https://insta.openinapp.co/gzfm1" target="_blank" rel="noopener">Instagram — @straven.tech</a></li>
-            <li><a href="https://wa.openinapp.co/4buma" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="https://insta.openinapp.co/gzfm1" target="_blank" rel="noopener noreferrer">Instagram — @straven.tech</a></li>
+            <li><a href="https://wa.openinapp.co/4buma" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
           </ul>
         </div>
 
@@ -745,13 +745,13 @@
 
         <div class="field">
           <label for="join-name">Name</label>
-          <input id="join-name" name="name" type="text" autocomplete="name" required aria-describedby="err-name" />
+          <input id="join-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="err-name" />
           <p class="field-error" id="err-name" hidden>Please enter your name.</p>
         </div>
 
         <div class="field">
           <label for="join-college">College</label>
-          <input id="join-college" name="college" type="text" autocomplete="organization" required aria-describedby="err-college" />
+          <input id="join-college" name="college" type="text" autocomplete="organization" maxlength="150" required aria-describedby="err-college" />
           <p class="field-error" id="err-college" hidden>Please enter your college.</p>
         </div>
 
@@ -813,7 +813,7 @@
         <div class="check" aria-hidden="true">✓</div>
         <h2>Welcome aboard!</h2>
         <p id="success-text">Opening your state’s WhatsApp group…</p>
-        <p><a class="success-link" id="success-link" href="#" target="_blank" rel="noopener">Tap here if WhatsApp didn’t open →</a></p>
+        <p><a class="success-link" id="success-link" href="#" target="_blank" rel="noopener noreferrer">Tap here if WhatsApp didn’t open →</a></p>
       </div>
     </div>
   </div>
@@ -1003,8 +1003,8 @@
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      const nameOk = setFieldError(nameInput, "err-name", nameInput.value.trim() === "");
-      const collegeOk = setFieldError(collegeInput, "err-college", collegeInput.value.trim() === "");
+      const nameOk = setFieldError(nameInput, "err-name", nameInput.value.trim() === "" || nameInput.value.trim().length > 80);
+      const collegeOk = setFieldError(collegeInput, "err-college", collegeInput.value.trim() === "" || collegeInput.value.trim().length > 150);
       const stateOk = setFieldError(stateSelect, "err-state", !stateSelect.value);
 
       if (!nameOk) { nameInput.focus(); return; }
@@ -1024,7 +1024,7 @@
       fireConfetti();
 
       window.setTimeout(function () {
-        window.open(link, "_blank", "noopener");
+        window.open(link, "_blank", "noopener,noreferrer");
         closeJoinModal();
         form.reset();
       }, prefersReducedMotion ? 400 : 1300);

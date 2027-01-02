@@ -663,8 +663,8 @@
         <div class="footer-col">
           <h3>Follow us</h3>
           <ul>
-            <li><a href="https://insta.openinapp.co/gzfm1" target="_blank" rel="noopener">Instagram — @straven.tech</a></li>
-            <li><a href="https://wa.openinapp.co/4buma" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="https://insta.openinapp.co/gzfm1" target="_blank" rel="noopener noreferrer">Instagram — @straven.tech</a></li>
+            <li><a href="https://wa.openinapp.co/4buma" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
           </ul>
         </div>
 
@@ -693,13 +693,13 @@
 
         <div class="field">
           <label for="join-name">Name</label>
-          <input id="join-name" name="name" type="text" autocomplete="name" required aria-describedby="err-name" />
+          <input id="join-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="err-name" />
           <p class="field-error" id="err-name" hidden>Please enter your name.</p>
         </div>
 
         <div class="field">
           <label for="join-college">College</label>
-          <input id="join-college" name="college" type="text" autocomplete="organization" required aria-describedby="err-college" />
+          <input id="join-college" name="college" type="text" autocomplete="organization" maxlength="150" required aria-describedby="err-college" />
           <p class="field-error" id="err-college" hidden>Please enter your college.</p>
         </div>
 
@@ -761,7 +761,7 @@
         <div class="check" aria-hidden="true">✓</div>
         <h2>Welcome aboard!</h2>
         <p id="success-text">Opening your state’s WhatsApp group…</p>
-        <p><a class="success-link" id="success-link" href="#" target="_blank" rel="noopener">Tap here if WhatsApp didn’t open →</a></p>
+        <p><a class="success-link" id="success-link" href="#" target="_blank" rel="noopener noreferrer">Tap here if WhatsApp didn’t open →</a></p>
       </div>
     </div>
   </div>
@@ -951,8 +951,8 @@
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      const nameOk = setFieldError(nameInput, "err-name", nameInput.value.trim() === "");
-      const collegeOk = setFieldError(collegeInput, "err-college", collegeInput.value.trim() === "");
+      const nameOk = setFieldError(nameInput, "err-name", nameInput.value.trim() === "" || nameInput.value.trim().length > 80);
+      const collegeOk = setFieldError(collegeInput, "err-college", collegeInput.value.trim() === "" || collegeInput.value.trim().length > 150);
       const stateOk = setFieldError(stateSelect, "err-state", !stateSelect.value);
 
       if (!nameOk) { nameInput.focus(); return; }
@@ -972,7 +972,7 @@
       fireConfetti();
 
       window.setTimeout(function () {
-        window.open(link, "_blank", "noopener");
+        window.open(link, "_blank", "noopener,noreferrer");
         closeJoinModal();
         form.reset();
       }, prefersReducedMotion ? 400 : 1300);

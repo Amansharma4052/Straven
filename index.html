@@ -915,8 +915,8 @@
         <div class="footer-col">
           <h3>Follow us</h3>
           <ul>
-            <li><a href="https://insta.openinapp.co/gzfm1" target="_blank" rel="noopener">Instagram — @straven.tech</a></li>
-            <li><a href="https://wa.openinapp.co/4buma" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="https://insta.openinapp.co/gzfm1" target="_blank" rel="noopener noreferrer">Instagram — @straven.tech</a></li>
+            <li><a href="https://wa.openinapp.co/4buma" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
           </ul>
         </div>
 
@@ -950,7 +950,7 @@
           <div class="form-step active" data-step="0">
             <div class="field">
               <label for="join-name">Full name</label>
-              <input id="join-name" name="name" type="text" autocomplete="name" required aria-describedby="err-name" />
+              <input id="join-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="err-name" />
               <p class="field-error" id="err-name" hidden>Please enter your full name.</p>
             </div>
           </div>
@@ -958,7 +958,7 @@
           <div class="form-step" data-step="1">
             <div class="field">
               <label for="join-email">Email</label>
-              <input id="join-email" name="email" type="email" autocomplete="email" required aria-describedby="err-email" />
+              <input id="join-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="err-email" />
               <p class="field-error" id="err-email" hidden>Please enter a valid email address.</p>
             </div>
           </div>
@@ -966,7 +966,7 @@
           <div class="form-step" data-step="2">
             <div class="field">
               <label for="join-college">College name</label>
-              <input id="join-college" name="college" type="text" autocomplete="organization" required aria-describedby="err-college" />
+              <input id="join-college" name="college" type="text" autocomplete="organization" maxlength="150" required aria-describedby="err-college" />
               <p class="field-error" id="err-college" hidden>Please enter your college name.</p>
             </div>
           </div>
@@ -1077,7 +1077,7 @@
         <div class="check" aria-hidden="true">✓</div>
         <h2 id="success-title">Welcome aboard!</h2>
         <p id="success-text">Opening your state’s WhatsApp group…</p>
-        <p><a class="success-link" id="success-link" href="#" target="_blank" rel="noopener">Tap here if WhatsApp didn’t open →</a></p>
+        <p><a class="success-link" id="success-link" href="#" target="_blank" rel="noopener noreferrer">Tap here if WhatsApp didn’t open →</a></p>
       </div>
     </div>
   </div>
@@ -1185,6 +1185,7 @@
     const nextBtn = document.getElementById("step-next");
     const saveErrorEl = document.getElementById("form-save-error");
     const totalSteps = stepsEls.length;
+    const SUBMIT_COOLDOWN_MS = 60000;
     let lastFocused = null;
     let currentStep = 0;
     let selectedYear = "";
@@ -1200,11 +1201,17 @@
     function validateStep(step) {
       switch (step) {
         case 0:
-          return setFieldError(nameInput, "err-name", nameInput.value.trim() === "");
+          return setFieldError(
+            nameInput, "err-name",
+            nameInput.value.trim() === "" || nameInput.value.trim().length > 80
+          );
         case 1:
-          return setFieldError(emailInput, "err-email", !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim()));
+          return setFieldError(emailInput, "err-email", emailInput.value.trim().length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim()));
         case 2:
-          return setFieldError(collegeInput, "err-college", collegeInput.value.trim() === "");
+          return setFieldError(
+            collegeInput, "err-college",
+            collegeInput.value.trim() === "" || collegeInput.value.trim().length > 150
+          );
         case 3:
           return setFieldError(courseSelect, "err-course", !courseSelect.value);
         case 4: {
@@ -1464,6 +1471,20 @@
       const firstName = data.name.split(" ")[0];
       const isBotTrapFilled = websiteInput.value.trim() !== "";
 
+      // Block repeat submits for 60 seconds (per browser).
+      if (!isBotTrapFilled) {
+        let lastSubmitAt = 0;
+        try { lastSubmitAt = parseInt(localStorage.getItem("straven_last_submit") || "0", 10) || 0; } catch (e) {}
+        if (Date.now() - lastSubmitAt < SUBMIT_COOLDOWN_MS) {
+          if (saveErrorEl) {
+            saveErrorEl.textContent = "Please wait a minute before submitting again.";
+            saveErrorEl.hidden = false;
+          }
+          return;
+        }
+        try { localStorage.setItem("straven_last_submit", String(Date.now())); } catch (e) {}
+      }
+
       // Save to the Google Sheet via the Apps Script web app.
       // Even if saving fails, the person still continues to WhatsApp.
       nextBtn.disabled = true;
@@ -1486,7 +1507,10 @@
           }
         }
       }
-      if (saveErrorEl) saveErrorEl.hidden = !saveFailed;
+      if (saveErrorEl) {
+        saveErrorEl.hidden = !saveFailed;
+        if (saveFailed) saveErrorEl.textContent = "We couldn't save your details right now, but you can still join the WhatsApp group.";
+      }
       if (saveFailed) await new Promise(function (r) { setTimeout(r, 1800); });
 
       if (!isBotTrapFilled) {
@@ -1503,7 +1527,7 @@
       fireConfetti();
 
       window.setTimeout(function () {
-        window.open(link, "_blank", "noopener");
+        window.open(link, "_blank", "noopener,noreferrer");
         closeJoinModal();
         form.reset();
         resetWizard();
