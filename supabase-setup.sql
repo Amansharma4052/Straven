@@ -27,3 +27,23 @@ create policy "anon insert members"
   for insert
   to anon
   with check (true);
+
+-- Returning-student lookup: the website calls this with the email typed
+-- in the form. If that email already registered (even on another
+-- device), it returns only that student's name + state so the site can
+-- show their original registration instead of a fresh Join form.
+-- The table itself stays insert-only for anon — no direct select.
+create or replace function public.get_member_by_email(p_email text)
+returns table (name text, state text)
+language sql
+security definer
+set search_path = ''
+as $$
+  select m.name, m.state
+  from public.members m
+  where lower(m.email) = lower(trim(p_email))
+  limit 1;
+$$;
+
+revoke all on function public.get_member_by_email(text) from public;
+grant execute on function public.get_member_by_email(text) to anon;
